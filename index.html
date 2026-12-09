@@ -20,12 +20,12 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;p
 #stage{position:fixed;inset:0;background:#000}
 #video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mirror{transform:scaleX(-1)}
-#hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#hud{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 #count{font-size:clamp(72px,18vw,150px);font-weight:900;line-height:1;color:#fff;text-shadow:0 0 24px var(--acc),0 0 60px rgba(47,123,255,.6)}
 #timer{font-size:22px;font-weight:700;background:rgba(11,15,26,.75);padding:4px 16px;border-radius:999px}
 #status{font-size:17px;font-weight:700;background:rgba(11,15,26,.8);padding:8px 16px;border-radius:12px;max-width:92vw;text-align:center}
 #status.ok{color:var(--ok)}#status.warn{color:var(--warn)}#status.bad{color:var(--bad)}
-#bar{position:absolute;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:linear-gradient(transparent,rgba(11,15,26,.95) 40%)}
+#bar{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:linear-gradient(transparent,rgba(11,15,26,.95) 40%)}
 #countdown{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(120px,34vw,260px);font-weight:900;color:#fff;text-shadow:0 0 30px var(--acc),0 0 80px var(--acc);background:rgba(11,15,26,.45);pointer-events:none}
 #countdown.go{color:var(--ok);text-shadow:0 0 30px var(--ok),0 0 80px var(--ok);font-size:clamp(70px,20vw,160px)}
 .pop{animation:pop .9s ease-out}
@@ -44,7 +44,7 @@ input[type=number]{font:inherit;font-size:20px;width:110px;min-height:48px;borde
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:6px 4px;border-bottom:1px solid #1E2840;text-align:start}
 td.n{text-align:end;font-variant-numeric:tabular-nums}
-#debug{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:10px;font:12px/1.5 ui-monospace,monospace;background:rgba(11,15,26,.8);padding:6px 8px;border-radius:8px;color:var(--mute)}
+#debug{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:10px;white-space:pre-line;max-width:46vw;z-index:5;font:12px/1.5 ui-monospace,monospace;background:rgba(11,15,26,.8);padding:6px 8px;border-radius:8px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -90,7 +90,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <div id="timer" class="hidden">0:30</div>
 <div id="status" class="warn">ვეძებ სხეულს…</div>
 </div>
-<div id="debug" class="hidden"></div>
+<div id="debug"></div>
 <div id="countdown" class="hidden"></div>
 <div id="bar">
 <button id="startBtn" class="btn">დაწყება</button>
@@ -132,32 +132,41 @@ const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
 
 // ---- პარამეტრები (ტესტის მერე შეიძლება შევცვალოთ) ----
 const CFG = {
-  downAngle: 100,   // იდაყვის კუთხე, რომლის ქვემოთ "ძირშია"
+  downAngle: 110,   // იდაყვის კუთხე, რომლის ქვემოთ "ძირშია"
   upAngle: 150,     // იდაყვის კუთხე, რომლის ზემოთ "ზემოთაა"
-  bodyMin: 145,     // მხარი–თეძო–კოჭი: რამდენად სწორი უნდა იყოს სხეული
-  dropRatio: 0.78,  // ძირში მხარი უნდა ჩავიდეს მინიმუმ ამდენად (ზედა სიმაღლის 78%-მდე)
+  bodyMin: 135,     // მხარი–თეძო–კოჭი: რამდენად სწორი უნდა იყოს სხეული
+  dropRatio: 0.85,  // ძირში მხარი უნდა ჩავიდეს მინიმუმ ამდენად (ზედა სიმაღლის 78%-მდე)
   minRepMs: 450,    // ორ აჯიმანიას შორის მინიმალური დრო
-  minVis: 0.5
+  minVis: 0.3
 };
 
 let landmarker = null, stream = null, facing = "user", running = false, counting = false;
 let duration = 0, endAt = 0, lastVideoTime = -1, wakeLock = null, audioCtx = null;
 let count = 0, phase = "none", repOk = true, lastRepAt = 0, topGap = 0, minGap = 1e9, smElbow = null;
-let showDebug = false;
+let showDebug = true;
+let modelState = "იტვირთება", delegateUsed = "-", lastErr = "", frames = 0, fpsT = performance.now(), fps = 0, poseFound = false;
+let fsRef = null;
+const MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
+const mkOpts = (d) => ({ baseOptions: { modelAssetPath: MODEL, delegate: d }, runningMode: "VIDEO", numPoses: 1,
+  minPoseDetectionConfidence: 0.4, minPosePresenceConfidence: 0.4, minTrackingConfidence: 0.4 });
+async function switchToCPU() {
+  try { landmarker?.close?.(); } catch {}
+  landmarker = null; modelState = "CPU-ზე გადასვლა…";
+  try { landmarker = await PoseLandmarker.createFromOptions(fsRef, mkOpts("CPU")); delegateUsed = "CPU"; modelState = "მზადაა"; }
+  catch (e) { modelState = "შეცდომა"; lastErr = String(e?.message || e); }
+}
 
 // ---- მოდელის ჩატვირთვა ----
 (async () => {
   try {
-    const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-    const opts = (d) => ({
-      baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate: d },
-      runningMode: "VIDEO", numPoses: 1
-    });
-    try { landmarker = await PoseLandmarker.createFromOptions(fs, opts("GPU")); }
-    catch { landmarker = await PoseLandmarker.createFromOptions(fs, opts("CPU")); }
+    fsRef = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    try { landmarker = await PoseLandmarker.createFromOptions(fsRef, mkOpts("GPU")); delegateUsed = "GPU"; }
+    catch (e) { lastErr = "GPU: " + (e?.message || e); landmarker = await PoseLandmarker.createFromOptions(fsRef, mkOpts("CPU")); delegateUsed = "CPU"; }
+    modelState = "მზადაა";
     $("load").textContent = "მზადაა ✓";
   } catch (e) {
-    $("load").textContent = "მოდელი ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და განაახლე გვერდი.";
+    modelState = "შეცდომა"; lastErr = String(e?.message || e);
+    $("load").textContent = "მოდელი ვერ ჩაიტვირთა: " + lastErr;
     console.error(e);
   }
 })();
@@ -198,7 +207,7 @@ $("backBtn").addEventListener("click", () => { stopAll(); $("stage").classList.a
 
 // ---- ათვლა 5-4-3-2-1 სტარტ ----
 $("startBtn").addEventListener("click", async () => {
-  if (!landmarker) { setStatus("მოდელი ჯერ იტვირთება…", "warn"); return; }
+  if (!landmarker) { setStatus("მოდელი ჯერ იტვირთება… (" + modelState + ")", "warn"); return; }
   unlockAudio(); resetCount();
   $("startBtn").classList.add("hidden"); $("backBtn").classList.add("hidden"); $("flipBtn").classList.add("hidden");
   const cd = $("countdown"); cd.classList.remove("hidden", "go");
@@ -239,10 +248,21 @@ function loop() {
   if (!running) return;
   if (landmarker && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime;
-    const res = landmarker.detectForVideo(video, performance.now());
-    const lm = res.landmarks?.[0];
-    draw(lm);
-    analyze(lm);
+    try {
+      const res = landmarker.detectForVideo(video, performance.now());
+      const lm = res.landmarks?.[0];
+      poseFound = !!lm; frames++;
+      draw(lm);
+      analyze(lm);
+    } catch (e) {
+      lastErr = String(e?.message || e);
+      if (delegateUsed === "GPU") { delegateUsed = "…"; switchToCPU(); }
+    }
+  }
+  const now = performance.now();
+  if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
+  if (showDebug) {
+    $("debug").textContent = `მოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
   }
   if (counting && duration) {
     const left = Math.max(0, endAt - performance.now());
@@ -323,7 +343,8 @@ function draw(lm) {
 
 let lastStatus = "", holdUntil = 0;
 function setStatus(t, cls, hold) { const now = performance.now(); if (!hold && now < holdUntil) return; if (hold) holdUntil = now + 1500; if (t === lastStatus) return; lastStatus = t; const s = $("status"); s.textContent = t; s.className = cls; }
-function dbg(t) { if (showDebug) $("debug").textContent = t; }
+let dbgText = "";
+function dbg(t) { dbgText = t; }
 
 // ---- ხმა და ეკრანი ----
 function unlockAudio() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch {} }
