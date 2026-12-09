@@ -54,7 +54,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <section id="intro" class="screen">
 <div class="wrap">
 <h1>აჯიმანიის ტესტი</h1>
-<p>ამოწმებს, რამდენად სწორად ითვლის კამერა აჯიმანიას. ეს სატესტო ვერსიაა (ვერსია 6).</p>
+<p>ამოწმებს, რამდენად სწორად ითვლის კამერა აჯიმანიას. ეს სატესტო ვერსიაა (ვერსია 7).</p>
 <div class="card">
 <h2>როგორ დადო ტელეფონი</h2>
 <ol>
@@ -70,15 +70,6 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <button class="chip" data-d="30">30 წამი</button>
 <button class="chip" data-d="60">60 წამი</button>
 <button class="chip on" data-d="0">ულიმიტო</button>
-</div>
-</div>
-<div class="card">
-<h2>სიმკაცრე</h2>
-<p>რამდენად ღრმად უნდა ჩახვიდე, რომ ჩაითვალოს.</p>
-<div class="row" id="lvlRow">
-<button class="chip" data-l="soft">რბილი</button>
-<button class="chip" data-l="mid">საშუალო</button>
-<button class="chip" data-l="hard">მკაცრი</button>
 </div>
 </div>
 <button id="camBtn" class="btn">კამერის ჩართვა</button>
@@ -139,7 +130,7 @@ import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@m
 const $ = (id) => document.getElementById(id);
 
 // ---- ავტომატური განახლება: თუ GitHub-ზე ახალი ვერსიაა, გვერდი თვითონ გადაიტვირთება ----
-const APP_VERSION = 6;
+const APP_VERSION = 7;
 (async () => {
   try {
     const r = await fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" });
@@ -154,8 +145,7 @@ const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
 
 // ---- სიმკაცრის დონეები ----
 const LEVELS = { soft: { downAngle: 120, dropRatio: 0.9 }, mid: { downAngle: 105, dropRatio: 0.82 }, hard: { downAngle: 95, dropRatio: 0.75 } };
-let level = "mid";
-try { level = localStorage.getItem("pushupLevel") || "mid"; } catch {}
+const level = "mid"; // ყველასთვის ერთნაირი, ფიქსირებული
 // ---- პარამეტრები (ტესტის მერე შეიძლება შევცვალოთ) ----
 const CFG = {
   downAngle: 120,   // იდაყვის კუთხე, რომლის ქვემოთ "ძირშია"
@@ -165,7 +155,7 @@ const CFG = {
   minRepMs: 350,    // ორ აჯიმანიას შორის მინიმალური დრო
   minVis: 0.3
 };
-Object.assign(CFG, LEVELS[level] || LEVELS.mid);
+Object.assign(CFG, LEVELS[level]);
 
 let landmarker = null, stream = null, facing = "user", running = false, counting = false;
 let duration = 0, endAt = 0, lastVideoTime = -1, wakeLock = null, audioCtx = null;
@@ -203,16 +193,6 @@ document.querySelectorAll("#durRow .chip").forEach((b) => b.addEventListener("cl
   document.querySelectorAll("#durRow .chip").forEach((x) => x.classList.remove("on"));
   b.classList.add("on"); duration = +b.dataset.d;
 }));
-
-// ---- სიმკაცრის არჩევა ----
-document.querySelectorAll("#lvlRow .chip").forEach((b) => {
-  b.classList.toggle("on", b.dataset.l === level);
-  b.addEventListener("click", () => {
-    level = b.dataset.l; Object.assign(CFG, LEVELS[level]);
-    try { localStorage.setItem("pushupLevel", level); } catch {}
-    document.querySelectorAll("#lvlRow .chip").forEach((x) => x.classList.toggle("on", x === b));
-  });
-});
 
 // ---- კამერა ----
 async function startCamera() {
@@ -299,7 +279,7 @@ function loop() {
   const now = performance.now();
   if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
   if (showDebug) {
-    $("debug").textContent = `ვერსია 6\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
+    $("debug").textContent = `ვერსია 7\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
   }
   if (counting && duration) {
     const left = Math.max(0, endAt - performance.now());
