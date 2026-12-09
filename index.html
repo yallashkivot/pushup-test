@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;p
 #timer{font-size:22px;font-weight:700;background:rgba(11,15,26,.75);padding:4px 16px;border-radius:999px}
 #status{font-size:17px;font-weight:700;background:rgba(11,15,26,.8);padding:8px 16px;border-radius:12px;max-width:92vw;text-align:center}
 #status.ok{color:var(--ok)}#status.warn{color:var(--warn)}#status.bad{color:var(--bad)}
-#bar{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:linear-gradient(transparent,rgba(11,15,26,.95) 40%)}
+#bar{position:absolute;z-index:20;touch-action:manipulation;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:linear-gradient(transparent,rgba(11,15,26,.95) 40%)}
 #countdown{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(120px,34vw,260px);font-weight:900;color:#fff;text-shadow:0 0 30px var(--acc),0 0 80px var(--acc);background:rgba(11,15,26,.45);pointer-events:none}
 #countdown.go{color:var(--ok);text-shadow:0 0 30px var(--ok),0 0 80px var(--ok);font-size:clamp(70px,20vw,160px)}
 .pop{animation:pop .9s ease-out}
@@ -44,7 +44,7 @@ input[type=number]{font:inherit;font-size:20px;width:110px;min-height:48px;borde
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:6px 4px;border-bottom:1px solid #1E2840;text-align:start}
 td.n{text-align:end;font-variant-numeric:tabular-nums}
-#debug{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:10px;white-space:pre-line;max-width:46vw;z-index:5;font:12px/1.5 ui-monospace,monospace;background:rgba(11,15,26,.8);padding:6px 8px;border-radius:8px;color:var(--mute)}
+#debug{pointer-events:none;position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:10px;white-space:pre-line;max-width:46vw;z-index:5;font:12px/1.5 ui-monospace,monospace;background:rgba(11,15,26,.8);padding:6px 8px;border-radius:8px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -54,7 +54,7 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <section id="intro" class="screen">
 <div class="wrap">
 <h1>აჯიმანიის ტესტი</h1>
-<p>ამოწმებს, რამდენად სწორად ითვლის კამერა აჯიმანიას. ეს სატესტო ვერსიაა.</p>
+<p>ამოწმებს, რამდენად სწორად ითვლის კამერა აჯიმანიას. ეს სატესტო ვერსიაა (ვერსია 4).</p>
 <div class="card">
 <h2>როგორ დადო ტელეფონი</h2>
 <ol>
@@ -132,17 +132,17 @@ const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
 
 // ---- პარამეტრები (ტესტის მერე შეიძლება შევცვალოთ) ----
 const CFG = {
-  downAngle: 110,   // იდაყვის კუთხე, რომლის ქვემოთ "ძირშია"
-  upAngle: 150,     // იდაყვის კუთხე, რომლის ზემოთ "ზემოთაა"
+  downAngle: 120,   // იდაყვის კუთხე, რომლის ქვემოთ "ძირშია"
+  upAngle: 140,     // იდაყვის კუთხე, რომლის ზემოთ "ზემოთაა"
   bodyMin: 135,     // მხარი–თეძო–კოჭი: რამდენად სწორი უნდა იყოს სხეული
-  dropRatio: 0.85,  // ძირში მხარი უნდა ჩავიდეს მინიმუმ ამდენად (ზედა სიმაღლის 78%-მდე)
-  minRepMs: 450,    // ორ აჯიმანიას შორის მინიმალური დრო
+  dropRatio: 0.9,  // ძირში მხარი უნდა ჩავიდეს მინიმუმ ამდენად (ზედა სიმაღლის 78%-მდე)
+  minRepMs: 350,    // ორ აჯიმანიას შორის მინიმალური დრო
   minVis: 0.3
 };
 
 let landmarker = null, stream = null, facing = "user", running = false, counting = false;
 let duration = 0, endAt = 0, lastVideoTime = -1, wakeLock = null, audioCtx = null;
-let count = 0, phase = "none", repOk = true, lastRepAt = 0, topGap = 0, minGap = 1e9, smElbow = null;
+let missShallow = 0, missFast = 0, minElbow = 180, count = 0, phase = "none", repOk = true, lastRepAt = 0, topGap = 0, minGap = 1e9, smElbow = null;
 let showDebug = true;
 let modelState = "იტვირთება", delegateUsed = "-", lastErr = "", frames = 0, fpsT = performance.now(), fps = 0, poseFound = false;
 let fsRef = null;
@@ -223,7 +223,7 @@ function replay(el) { el.classList.remove("pop"); void el.offsetWidth; el.classL
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function resetCount() {
-  count = 0; phase = "none"; repOk = true; topGap = 0; minGap = 1e9; smElbow = null; lastRepAt = 0; counting = false;
+  count = 0; missShallow = 0; missFast = 0; phase = "none"; repOk = true; topGap = 0; minGap = 1e9; smElbow = null; lastRepAt = 0; counting = false;
   $("count").textContent = "0"; $("timer").classList.add("hidden");
 }
 
@@ -262,7 +262,7 @@ function loop() {
   const now = performance.now();
   if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
   if (showDebug) {
-    $("debug").textContent = `მოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
+    $("debug").textContent = `ვერსია 4\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
   }
   if (counting && duration) {
     const left = Math.max(0, endAt - performance.now());
@@ -288,33 +288,34 @@ function analyze(lm) {
   if ([sh, el, wr, hp].some((p) => p.v < CFG.minVis)) { setStatus("ხელები და მხრები კარგად არ ჩანს — მოშორდი ტელეფონს", "warn"); dbg("visibility low"); return; }
   const foot = an.v >= CFG.minVis ? an : kn;
   const elbowRaw = angle(sh, el, wr);
-  smElbow = smElbow == null ? elbowRaw : smElbow * 0.6 + elbowRaw * 0.4;
+  smElbow = smElbow == null ? elbowRaw : smElbow * 0.3 + elbowRaw * 0.7;
   const body = angle(sh, hp, foot);
   const horizontal = Math.abs(foot.x - sh.x) > Math.abs(foot.y - sh.y) * 1.2;
   const bodyOk = horizontal && body >= CFG.bodyMin;
   const gap = wr.y - sh.y; // მხრის სიმაღლე ხელისგულის ზემოთ
 
-  dbg(`იდაყვი: ${smElbow.toFixed(0)}°\nსხეული: ${body.toFixed(0)}°\nჰორიზ.: ${horizontal ? "კი" : "არა"}\nფაზა: ${phase}`);
+  dbg(`გამოტოვა: ღრმა ${missShallow} / სწრაფი ${missFast}\nიდაყვი: ${smElbow.toFixed(0)}°\nსხეული: ${body.toFixed(0)}°\nჰორიზ.: ${horizontal ? "კი" : "არა"}\nფაზა: ${phase}`);
 
-  if (!horizontal) { setStatus("დადექი აჯიმანიის პოზაში (გვერდით კამერასთან)", "warn"); phase = "none"; return; }
-  if (!bodyOk) { setStatus("სხეული სწორად დაიჭირე — თეძო არ ჩაწიო და არ აწიო", "warn"); if (phase === "down") repOk = false; return; }
+  if (!horizontal && phase !== "down") { setStatus("დადექი აჯიმანიის პოზაში (გვერდით კამერასთან)", "warn"); phase = "none"; return; }
+  if (!bodyOk && phase !== "down") { setStatus("სხეული სწორად დაიჭირე — თეძო არ ჩაწიო და არ აწიო", "warn"); return; }
 
   if (phase === "none" || phase === "up") {
-    if (smElbow >= CFG.upAngle) { topGap = Math.max(topGap * 0.98, gap); phase = "up"; }
-    if (phase === "up" && smElbow <= CFG.downAngle) { phase = "down"; repOk = true; minGap = gap; }
+    if (smElbow >= 130) { topGap = Math.max(topGap * 0.98, gap); phase = "up"; }
+    if (phase === "up" && smElbow <= CFG.downAngle) { phase = "down"; repOk = true; minGap = gap; minElbow = smElbow; }
     setStatus(counting ? "ჩადი ძირს ↓" : "მზადაა ✓ — დააჭირე „დაწყებას“", "ok");
   } else if (phase === "down") {
     minGap = Math.min(minGap, gap);
+    minElbow = Math.min(minElbow, smElbow);
     setStatus("ახლა ზემოთ ↑", "ok");
-    if (smElbow >= CFG.upAngle) {
+    if (smElbow >= CFG.upAngle || (smElbow >= 130 && smElbow - minElbow >= 40)) {
       const deep = topGap > 0 && minGap <= topGap * CFG.dropRatio;
       const now = performance.now();
       if (counting && repOk && deep && now - lastRepAt >= CFG.minRepMs) {
         count++; lastRepAt = now; $("count").textContent = count; replay($("count")); beep(880, 0.08);
         try { navigator.vibrate?.(40); } catch {}
       } else if (counting && !deep) {
-        setStatus("ბოლომდე არ ჩასულხარ — არ ჩაითვალა", "bad", true);
-      }
+        missShallow++; setStatus("ბოლომდე არ ჩასულხარ — არ ჩაითვალა", "bad", true);
+      } else if (counting) { missFast++; }
       phase = "up"; topGap = Math.max(topGap, gap);
     }
   }
