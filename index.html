@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>აჯიმანიის ტესტი</title>
+<title>יאללה שכיבות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;900&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0F1A;--ink:#F2F7FF;--mute:#A9B3C7;--acc:#2F7BFF;--ok:#22C55E;--warn:#FFB020;--bad:#FF5A5A}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Georgian",system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Georgian",Rubik,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 20px;font-weight:700;font-size:17px}
 .btn{background:var(--acc);color:#fff;box-shadow:0 0 22px rgba(47,123,255,.55)}
 .btn:disabled{opacity:.45;box-shadow:none}
@@ -38,13 +38,58 @@ p,li{font-size:16px;line-height:1.6;color:var(--mute)}
 ol{padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
 .card{background:#121A2B;border:1px solid #1E2840;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 #load{font-size:15px;color:var(--mute)}
-.big{font-size:84px;font-weight:900;color:#fff;text-shadow:0 0 24px var(--acc);line-height:1;text-align:center}
+.big{font-size:96px;font-family:Rubik,"Noto Sans Georgian",sans-serif;font-weight:900;color:#fff;text-shadow:0 0 24px var(--acc);line-height:1;text-align:center}
 input[type=number]{font:inherit;font-size:20px;width:110px;min-height:48px;border-radius:12px;border:1px solid #2A3550;background:#0B0F1A;color:var(--ink);padding:0 12px;text-align:center}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:6px 4px;border-bottom:1px solid #1E2840;text-align:start}
 td.n{text-align:end;font-variant-numeric:tabular-nums}
 #debug{pointer-events:none;position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:10px;white-space:pre-line;max-width:46vw;z-index:5;font:12px/1.5 ui-monospace,monospace;background:rgba(11,15,26,.8);padding:6px 8px;border-radius:8px;color:var(--mute)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 4px}
+.wm{font-family:Rubik,sans-serif;font-weight:900;line-height:1;direction:rtl;text-align:center}
+.wm1{font-size:52px;color:#fff}
+.wm2{font-size:40px;color:var(--acc);text-shadow:0 0 18px var(--acc),0 0 40px rgba(29,79,168,.9)}
+.tag{font-size:15px;color:var(--mute);margin-top:6px}
+.go{min-height:64px;font-size:22px;font-weight:900;border-radius:18px;background:var(--acc);color:#fff;box-shadow:0 0 28px rgba(47,123,255,.7),inset 0 0 0 2px rgba(255,255,255,.15)}
+details.card summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+details.card summary::after{content:"+";font-size:22px;color:var(--acc)}
+details[open].card summary::after{content:"–"}
+.mini{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:12px;z-index:21;display:flex;align-items:center;gap:6px;pointer-events:none}
+.mini span{font-family:Rubik,sans-serif;font-weight:900;font-size:16px;color:#fff;direction:rtl}
+.mini b{color:var(--acc);text-shadow:0 0 10px var(--acc)}
+#dbgBtn{min-height:40px;min-width:40px;padding:0;border-radius:50%;font-size:16px}
+#timer{color:#fff;border:1px solid rgba(47,123,255,.6);box-shadow:0 0 14px rgba(47,123,255,.4)}
+.chip.on{box-shadow:0 0 16px rgba(47,123,255,.6)}
+#resFig{display:flex;justify-content:center;margin-top:4px}
+.langs{display:flex;justify-content:flex-end;gap:8px}
+.flag{min-height:44px;min-width:52px;padding:0 10px;font-size:26px;background:#121A2B;border:1px solid #1E2840;border-radius:12px;opacity:.55}
+.flag.on{opacity:1;border-color:var(--acc);box-shadow:0 0 14px rgba(47,123,255,.6)}
+.acct{display:flex;flex-direction:column;gap:10px}
+.acct .who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.acct .nick{font-size:18px;font-weight:700;color:#fff}
+.acct .meta{font-size:15px;color:var(--mute)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;min-height:52px;border-radius:14px;font-size:17px;font-weight:700}
+.gbtn svg{flex:none}
+.banner{background:#3A2A0B;border:1px solid #FFB020;color:#FFD27A;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
+.banner b{color:#fff}
+input[type=text],input[type=search]{font:inherit;font-size:17px;width:100%;min-height:50px;border-radius:12px;border:1px solid #2A3550;background:#0B0F1A;color:var(--ink);padding:0 14px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.clist{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto;padding:2px}
+.citem{display:flex;justify-content:space-between;align-items:center;background:#121A2B;border:1px solid #1E2840;color:var(--ink);min-height:48px;border-radius:12px;padding:0 14px;font-size:16px;font-weight:500;text-align:start}
+.citem span{color:var(--mute);font-size:13px}
+.citem.on{border-color:var(--acc);box-shadow:0 0 14px rgba(47,123,255,.5);background:#16244A}
+.warnline{font-size:14px;color:#FFD27A}
+.brow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#121A2B;border:1px solid #1E2840}
+.brow.me{border-color:var(--acc);box-shadow:0 0 14px rgba(47,123,255,.45)}
+.brow .rk{font-family:Rubik,sans-serif;font-weight:900;font-size:20px;color:var(--mute);text-align:center}
+.brow:nth-child(1) .rk{color:#FFD24A}.brow:nth-child(2) .rk{color:#D8E1F0}.brow:nth-child(3) .rk{color:#E39A5C}
+.brow .nm{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .bar{grid-column:2 / 4;height:6px;border-radius:3px;background:#1E2840;overflow:hidden}
+.brow .bar i{display:block;height:100%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.brow .sc{font-family:Rubik,sans-serif;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{text-align:center}
+.total .n{font-family:Rubik,sans-serif;font-weight:900;font-size:44px;color:#fff;text-shadow:0 0 18px var(--acc)}
+#addMsg{font-size:17px;font-weight:700;color:var(--ok);text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -53,30 +98,72 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <!-- 1. საწყისი ეკრანი -->
 <section id="intro" class="screen">
 <div class="wrap">
-<h1>აჯიმანიის ტესტი</h1>
-<p>ამოწმებს, რამდენად სწორად ითვლის კამერა აჯიმანიას. ეს სატესტო ვერსიაა (ვერსია 7).</p>
-<div class="card">
-<h2>როგორ დადო ტელეფონი</h2>
+<div class="langs" id="langs" role="group" aria-label="Language">
+<button class="flag" data-lang="he" aria-label="עברית">🇮🇱</button>
+<button class="flag" data-lang="en" aria-label="English">🇬🇧</button>
+<button class="flag" data-lang="ka" aria-label="ქართული">🇬🇪</button>
+</div>
+<div class="brand">
+<svg width="290" height="140" viewBox="0 0 290 140" style="overflow:visible" aria-hidden="true"><defs><filter id="glowIntro" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
+<line x1="14" y1="134" x2="280" y2="134" stroke="#2F7BFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" filter="url(#glowIntro)"></line>
+<path d="M40.0 123.2 Q37.9 116.0 45.6 112.6 Q53.3 109.1 59.8 105.7 Q66.4 102.2 75.7 100.6 Q85.0 99.0 96.3 93.0 Q107.6 86.9 116.8 85.0 Q126.0 83.0 135.8 79.4 Q145.6 75.8 159.1 70.2 Q172.7 64.6 183.4 60.3 Q194.1 56.0 201.7 56.1 Q209.3 56.2 214.0 72.0 Q218.7 87.8 212.3 92.0 Q205.9 96.2 195.3 100.9 Q184.8 105.6 169.9 106.9 Q155.1 108.2 144.5 109.3 Q134.0 110.4 124.9 112.7 Q115.8 114.9 103.3 116.7 Q90.7 118.5 81.7 121.1 Q72.7 123.8 65.5 125.1 Q58.3 126.4 50.2 128.4 Q42.1 130.4 40.0 123.2 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="6.0" stroke-linejoin="round" filter="url(#glowIntro)"></path>
+<path d="M207.8 76.0 Q222.0 76.0 223.5 82.0 Q225.0 88.0 222.5 94.0 Q220.0 100.0 219.6 106.0 Q219.2 112.0 217.4 118.0 Q215.5 124.0 208.0 124.0 Q200.5 124.0 199.4 118.0 Q198.2 112.0 197.9 106.0 Q197.5 100.0 196.2 94.0 Q195.0 88.0 194.2 82.0 Q193.5 76.0 207.8 76.0 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="6.0" stroke-linejoin="round" filter="url(#glowIntro)"></path>
+<circle cx="40" cy="123" r="10.5" fill="#2F7BFF" filter="url(#glowIntro)"></circle>
+<circle cx="208" cy="126" r="12.0" fill="#2F7BFF" filter="url(#glowIntro)"></circle>
+<circle cx="211" cy="73" r="21.0" fill="#2F7BFF" filter="url(#glowIntro)"></circle>
+<circle cx="248" cy="55" r="25" fill="#2F7BFF" filter="url(#glowIntro)"></circle>
+<path d="M40.0 123.2 Q38.3 117.4 46.1 114.2 Q53.8 111.0 60.5 107.8 Q67.1 104.6 76.4 102.8 Q85.6 101.0 97.0 95.5 Q108.4 89.9 117.6 87.8 Q126.8 85.8 136.6 82.3 Q146.4 78.8 160.1 73.5 Q173.8 68.2 184.5 64.1 Q195.3 60.0 202.8 59.7 Q210.3 59.3 214.0 72.0 Q217.7 84.7 211.2 88.4 Q204.7 92.2 194.1 96.6 Q183.4 101.0 168.7 102.9 Q154.1 104.7 143.6 106.2 Q133.2 107.6 124.1 110.0 Q115.0 112.4 102.6 114.5 Q90.2 116.6 81.2 119.2 Q72.2 121.9 65.0 123.4 Q57.9 124.8 49.8 126.9 Q41.7 129.0 40.0 123.2 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="4.8" stroke-linejoin="round"></path>
+<path d="M207.6 76.0 Q219.0 76.0 220.2 82.0 Q221.4 88.0 219.5 94.0 Q217.6 100.0 217.3 106.0 Q217.0 112.0 215.5 118.0 Q214.0 124.0 208.0 124.0 Q202.0 124.0 201.1 118.0 Q200.2 112.0 199.9 106.0 Q199.6 100.0 198.5 94.0 Q197.4 88.0 196.8 82.0 Q196.2 76.0 207.6 76.0 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="4.8" stroke-linejoin="round"></path>
+<circle cx="40" cy="123" r="8.4" fill="#2F7BFF"></circle>
+<circle cx="208" cy="126" r="9.6" fill="#2F7BFF"></circle>
+<circle cx="211" cy="73" r="16.8" fill="#2F7BFF"></circle>
+<circle cx="248" cy="55" r="19" fill="#2F7BFF"></circle>
+<path d="M40.0 123.2 Q39.6 121.8 47.5 119.2 Q55.5 116.6 62.4 114.3 Q69.3 112.0 78.3 109.5 Q87.4 107.1 99.3 103.0 Q111.1 99.0 120.2 96.5 Q129.2 94.0 139.2 90.9 Q149.1 87.9 163.0 83.4 Q176.9 79.0 187.9 75.5 Q198.8 72.1 205.9 70.5 Q213.1 68.8 214.0 72.0 Q214.9 75.2 208.1 77.6 Q201.2 80.1 190.3 83.7 Q179.4 87.2 165.2 90.8 Q151.0 94.4 140.9 96.9 Q130.8 99.4 121.8 102.0 Q112.8 104.6 100.7 107.8 Q88.5 111.0 79.5 113.6 Q70.5 116.3 63.5 118.2 Q56.5 120.1 48.4 122.4 Q40.4 124.6 40.0 123.2 Z" fill="#F2F7FF" stroke="#F2F7FF" stroke-width="1.2" stroke-linejoin="round"></path>
+<path d="M207.2 76.0 Q210.0 76.0 210.3 82.0 Q210.6 88.0 210.5 94.0 Q210.4 100.0 210.3 106.0 Q210.2 112.0 209.9 118.0 Q209.5 124.0 208.0 124.0 Q206.5 124.0 206.3 118.0 Q206.1 112.0 206.0 106.0 Q205.9 100.0 205.2 94.0 Q204.6 88.0 204.4 82.0 Q204.3 76.0 207.2 76.0 Z" fill="#F2F7FF" stroke="#F2F7FF" stroke-width="1.2" stroke-linejoin="round"></path>
+<circle cx="40" cy="123" r="2.1" fill="#F2F7FF"></circle>
+<circle cx="208" cy="126" r="2.4" fill="#F2F7FF"></circle>
+<circle cx="211" cy="73" r="4.2" fill="#F2F7FF"></circle>
+<circle cx="248" cy="55" r="11" fill="#F2F7FF"></circle>
+</svg>
+<div class="wm wm1">יאללה</div>
+<div class="wm wm2">שכיבות</div>
+<div class="tag" data-i18n="tag"></div>
+</div>
+<div id="inapp" class="banner hidden" data-i18n-html="inapp"></div>
+<div id="acct" class="card acct hidden">
+<div id="acctOut" class="hidden">
+<p data-i18n="loginWhy"></p>
+<button id="gBtn" class="gbtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i18n="loginG"></span></button>
+<p id="authErr" class="warnline hidden"></p>
+</div>
+<div id="acctIn" class="hidden">
+<div class="who"><div><div class="nick" id="meNick"></div><div class="meta" id="meMeta"></div></div>
+<button id="boardBtn" class="btn" data-i18n="board"></button></div>
+<button id="logoutBtn" class="ghost" style="min-height:40px;font-size:14px;align-self:flex-start" data-i18n="logout"></button>
+</div>
+</div>
+<details class="card">
+<summary data-i18n="howTitle"></summary>
 <ol>
-<li>დადე იატაკზე <b>გვერდულად (ჰორიზონტალურად)</b>, რამეზე მიყრდნობილი.</li>
-<li>დადექი <b>გვერდით</b> ტელეფონთან, დაახლოებით 1.5–2 მეტრზე.</li>
-<li>კადრში უნდა ჩანდეს <b>მთელი სხეული</b> — თავიდან ფეხებამდე.</li>
-<li>ოთახი იყოს კარგად განათებული.</li>
+<li data-i18n-html="how1"></li>
+<li data-i18n-html="how2"></li>
+<li data-i18n-html="how3"></li>
+<li data-i18n-html="how4"></li>
 </ol>
-</div>
+</details>
 <div class="card">
-<h2>ხანგრძლივობა</h2>
+<h2 data-i18n="durTitle"></h2>
 <div class="row" id="durRow">
-<button class="chip" data-d="30">30 წამი</button>
-<button class="chip" data-d="60">60 წამი</button>
-<button class="chip on" data-d="0">ულიმიტო</button>
+<button class="chip" data-d="30" data-i18n="d30"></button>
+<button class="chip" data-d="60" data-i18n="d60"></button>
+<button class="chip on" data-d="0" data-i18n="dInf"></button>
 </div>
 </div>
-<button id="camBtn" class="btn">კამერის ჩართვა</button>
-<div id="load">მოდელი იტვირთება…</div>
+<button id="camBtn" class="go" data-i18n="camBtn"></button>
+<div id="load"></div>
 <div class="card" id="histCard">
-<h2>ჩემი ტესტები</h2>
-<div id="hist"><p>ჯერ ტესტი არ გაგიკეთებია.</p></div>
+<h2 data-i18n="histTitle"></h2>
+<div id="hist"></div>
 </div>
 </div>
 </section>
@@ -88,49 +175,438 @@ td.n{text-align:end;font-variant-numeric:tabular-nums}
 <div id="hud">
 <div id="count">0</div>
 <div id="timer" class="hidden">0:30</div>
-<div id="status" class="warn">ვეძებ სხეულს…</div>
+<div id="status" class="warn" data-i18n="searching"></div>
 </div>
-<div id="debug"></div>
+<div id="debug" class="hidden"></div>
+<div class="mini"><span>יאללה <b>שכיבות</b></span></div>
 <div id="countdown" class="hidden"></div>
 <div id="bar">
-<button id="startBtn" class="btn">დაწყება</button>
-<button id="stopBtn" class="btn hidden" style="background:var(--bad);box-shadow:none">გაჩერება</button>
-<button id="flipBtn" class="ghost">კამერის შეცვლა</button>
-<button id="dbgBtn" class="ghost">ტექ. ინფო</button>
-<button id="backBtn" class="ghost">უკან</button>
+<button id="startBtn" class="btn" style="min-height:56px;font-size:20px;padding:0 32px" data-i18n="start"></button>
+<button id="stopBtn" class="btn hidden" style="background:var(--bad);box-shadow:none" data-i18n="stop"></button>
+<button id="flipBtn" class="ghost" data-i18n="flip"></button>
+<button id="dbgBtn" class="ghost" data-i18n-aria="info">i</button>
+<button id="backBtn" class="ghost" data-i18n="back"></button>
+</div>
+</section>
+
+<!-- 4. ქალაქის არჩევა -->
+<section id="onboard" class="screen hidden">
+<div class="wrap">
+<h1 data-i18n="pickCity"></h1>
+<input type="search" id="cityQ" autocomplete="off" data-i18n-ph="searchCity">
+<div class="clist" id="clist" role="listbox"></div>
+<h2 data-i18n="nickTitle"></h2>
+<input type="text" id="nickIn" maxlength="20" autocomplete="nickname" data-i18n-ph="nickPh">
+<p class="warnline" data-i18n="cityForever"></p>
+<button id="joinBtn" class="go" data-i18n="join"></button>
+<p id="joinErr" class="warnline hidden"></p>
+</div>
+</section>
+
+<!-- 5. რეიტინგი -->
+<section id="board" class="screen hidden">
+<div class="wrap">
+<h1 data-i18n="boardTitle"></h1>
+<div class="card total"><p data-i18n="israelTotal"></p><div class="n" id="isrTotal">0</div></div>
+<div id="brows" style="display:flex;flex-direction:column;gap:8px"></div>
+<div id="myRow" style="display:flex;flex-direction:column;gap:8px"></div>
+<button id="boardBack" class="ghost" data-i18n="back"></button>
 </div>
 </section>
 
 <!-- 3. შედეგი -->
 <section id="result" class="screen hidden">
 <div class="wrap">
-<h1>შედეგი</h1>
+<h1 data-i18n="resTitle"></h1>
 <div class="card" style="align-items:center">
-<p>კამერამ დაითვალა</p>
+<div id="resFig"><svg width="180" height="87" viewBox="0 0 290 140" style="overflow:visible" aria-hidden="true"><defs><filter id="glowRes" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
+<line x1="14" y1="134" x2="280" y2="134" stroke="#2F7BFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" filter="url(#glowRes)"></line>
+<path d="M40.0 123.2 Q37.9 116.0 45.6 112.6 Q53.3 109.1 59.8 105.7 Q66.4 102.2 75.7 100.6 Q85.0 99.0 96.3 93.0 Q107.6 86.9 116.8 85.0 Q126.0 83.0 135.8 79.4 Q145.6 75.8 159.1 70.2 Q172.7 64.6 183.4 60.3 Q194.1 56.0 201.7 56.1 Q209.3 56.2 214.0 72.0 Q218.7 87.8 212.3 92.0 Q205.9 96.2 195.3 100.9 Q184.8 105.6 169.9 106.9 Q155.1 108.2 144.5 109.3 Q134.0 110.4 124.9 112.7 Q115.8 114.9 103.3 116.7 Q90.7 118.5 81.7 121.1 Q72.7 123.8 65.5 125.1 Q58.3 126.4 50.2 128.4 Q42.1 130.4 40.0 123.2 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="6.0" stroke-linejoin="round" filter="url(#glowRes)"></path>
+<path d="M207.8 76.0 Q222.0 76.0 223.5 82.0 Q225.0 88.0 222.5 94.0 Q220.0 100.0 219.6 106.0 Q219.2 112.0 217.4 118.0 Q215.5 124.0 208.0 124.0 Q200.5 124.0 199.4 118.0 Q198.2 112.0 197.9 106.0 Q197.5 100.0 196.2 94.0 Q195.0 88.0 194.2 82.0 Q193.5 76.0 207.8 76.0 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="6.0" stroke-linejoin="round" filter="url(#glowRes)"></path>
+<circle cx="40" cy="123" r="10.5" fill="#2F7BFF" filter="url(#glowRes)"></circle>
+<circle cx="208" cy="126" r="12.0" fill="#2F7BFF" filter="url(#glowRes)"></circle>
+<circle cx="211" cy="73" r="21.0" fill="#2F7BFF" filter="url(#glowRes)"></circle>
+<circle cx="248" cy="55" r="25" fill="#2F7BFF" filter="url(#glowRes)"></circle>
+<path d="M40.0 123.2 Q38.3 117.4 46.1 114.2 Q53.8 111.0 60.5 107.8 Q67.1 104.6 76.4 102.8 Q85.6 101.0 97.0 95.5 Q108.4 89.9 117.6 87.8 Q126.8 85.8 136.6 82.3 Q146.4 78.8 160.1 73.5 Q173.8 68.2 184.5 64.1 Q195.3 60.0 202.8 59.7 Q210.3 59.3 214.0 72.0 Q217.7 84.7 211.2 88.4 Q204.7 92.2 194.1 96.6 Q183.4 101.0 168.7 102.9 Q154.1 104.7 143.6 106.2 Q133.2 107.6 124.1 110.0 Q115.0 112.4 102.6 114.5 Q90.2 116.6 81.2 119.2 Q72.2 121.9 65.0 123.4 Q57.9 124.8 49.8 126.9 Q41.7 129.0 40.0 123.2 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="4.8" stroke-linejoin="round"></path>
+<path d="M207.6 76.0 Q219.0 76.0 220.2 82.0 Q221.4 88.0 219.5 94.0 Q217.6 100.0 217.3 106.0 Q217.0 112.0 215.5 118.0 Q214.0 124.0 208.0 124.0 Q202.0 124.0 201.1 118.0 Q200.2 112.0 199.9 106.0 Q199.6 100.0 198.5 94.0 Q197.4 88.0 196.8 82.0 Q196.2 76.0 207.6 76.0 Z" fill="#2F7BFF" stroke="#2F7BFF" stroke-width="4.8" stroke-linejoin="round"></path>
+<circle cx="40" cy="123" r="8.4" fill="#2F7BFF"></circle>
+<circle cx="208" cy="126" r="9.6" fill="#2F7BFF"></circle>
+<circle cx="211" cy="73" r="16.8" fill="#2F7BFF"></circle>
+<circle cx="248" cy="55" r="19" fill="#2F7BFF"></circle>
+<path d="M40.0 123.2 Q39.6 121.8 47.5 119.2 Q55.5 116.6 62.4 114.3 Q69.3 112.0 78.3 109.5 Q87.4 107.1 99.3 103.0 Q111.1 99.0 120.2 96.5 Q129.2 94.0 139.2 90.9 Q149.1 87.9 163.0 83.4 Q176.9 79.0 187.9 75.5 Q198.8 72.1 205.9 70.5 Q213.1 68.8 214.0 72.0 Q214.9 75.2 208.1 77.6 Q201.2 80.1 190.3 83.7 Q179.4 87.2 165.2 90.8 Q151.0 94.4 140.9 96.9 Q130.8 99.4 121.8 102.0 Q112.8 104.6 100.7 107.8 Q88.5 111.0 79.5 113.6 Q70.5 116.3 63.5 118.2 Q56.5 120.1 48.4 122.4 Q40.4 124.6 40.0 123.2 Z" fill="#F2F7FF" stroke="#F2F7FF" stroke-width="1.2" stroke-linejoin="round"></path>
+<path d="M207.2 76.0 Q210.0 76.0 210.3 82.0 Q210.6 88.0 210.5 94.0 Q210.4 100.0 210.3 106.0 Q210.2 112.0 209.9 118.0 Q209.5 124.0 208.0 124.0 Q206.5 124.0 206.3 118.0 Q206.1 112.0 206.0 106.0 Q205.9 100.0 205.2 94.0 Q204.6 88.0 204.4 82.0 Q204.3 76.0 207.2 76.0 Z" fill="#F2F7FF" stroke="#F2F7FF" stroke-width="1.2" stroke-linejoin="round"></path>
+<circle cx="40" cy="123" r="2.1" fill="#F2F7FF"></circle>
+<circle cx="208" cy="126" r="2.4" fill="#F2F7FF"></circle>
+<circle cx="211" cy="73" r="4.2" fill="#F2F7FF"></circle>
+<circle cx="248" cy="55" r="11" fill="#F2F7FF"></circle>
+</svg></div>
+<p data-i18n="counted"></p>
 <div class="big" id="resCount">0</div>
-<p>აჯიმანია</p>
+<p data-i18n="unit"></p>
+<div id="addMsg"></div>
 </div>
 <div class="card">
-<h2>შენ რამდენი გააკეთე სინამდვილეში?</h2>
-<p>ჩაწერე, რომ შევადაროთ — ასე გავიგებთ, სად ცდება.</p>
+<h2 data-i18n="realQ"></h2>
+<p data-i18n="realHint"></p>
 <div class="row">
 <input type="number" id="realIn" min="0" inputmode="numeric">
-<button id="saveBtn" class="btn">შენახვა</button>
+<button id="saveBtn" class="btn" data-i18n="save"></button>
 </div>
 <p id="cmp"></p>
 </div>
-<button id="againBtn" class="btn">თავიდან</button>
-<button id="homeBtn" class="ghost">მთავარი</button>
+<button id="againBtn" class="btn" data-i18n="again"></button>
+<button id="homeBtn" class="ghost" data-i18n="home"></button>
 </div>
 </section>
 
+<script>
+const APP_VERSION_UI = 10;
+// ---- ენები / שפות / Languages ----
+const TR = {
+  he: {
+    title: "יאללה שכיבות – בדיקה", tag: "בדיקת ספירת שכיבות סמיכה · גרסה {v}",
+    howTitle: "איך להניח את הטלפון",
+    how1: "הניחו את הטלפון על הרצפה <b>לרוחב</b>, כשהוא נשען על משהו.",
+    how2: "התמקמו <b>מהצד</b> לטלפון, במרחק של מטר וחצי עד שני מטרים בערך.",
+    how3: "<b>כל הגוף</b> צריך להיראות בתמונה – מהראש ועד כפות הרגליים.",
+    how4: "ודאו שהחדר מואר היטב.",
+    durTitle: "משך", d30: "30 שניות", d60: "60 שניות", dInf: "ללא הגבלה",
+    camBtn: "הפעלת המצלמה", loading: "המודל נטען…", ready: "מוכן ✓", loadFail: "טעינת המודל נכשלה: ",
+    noCam: "הדפדפן הזה לא תומך במצלמה. פתחו את הקישור ב-Safari או ב-Chrome.",
+    camDenied: "אין גישה למצלמה. אשרו גישה למצלמה בהגדרות הדפדפן. אם פתחתם את הקישור מ-TikTok או מ-Instagram, פתחו אותו ב-Safari או ב-Chrome.",
+    histTitle: "הבדיקות שלי", histEmpty: "עדיין לא ביצעתם בדיקה.",
+    searching: "מאתר את הגוף…", start: "התחלה", stop: "עצירה", flip: "החלפת מצלמה", info: "מידע טכני", back: "חזרה",
+    stillLoading: "המודל עדיין נטען…", go: "יאללה!",
+    noBody: "הגוף לא נראה – היכנסו לתמונה",
+    lowVis: "הידיים והכתפיים לא נראות טוב – התרחקו מהטלפון",
+    notPose: "היכנסו לתנוחת שכיבת סמיכה (מהצד למצלמה)",
+    bodyBad: "שמרו על גוף ישר – בלי להוריד או להרים את האגן",
+    readyStart: "מוכנים ✓ – לחצו על „התחלה“", goDown: "למטה ↓", goUp: "עכשיו למעלה ↑",
+    notDeep: "לא ירדתם עד הסוף – לא נספר",
+    resTitle: "התוצאה", counted: "המצלמה ספרה", unit: "שכיבות סמיכה",
+    realQ: "כמה עשיתם בפועל?", realHint: "רשמו את המספר כדי שנשווה – כך נדע איפה המצלמה טועה.",
+    save: "שמירה", again: "שוב", home: "למסך הראשי",
+    thTime: "זמן", thReal: "בפועל", thCam: "מצלמה", thDiff: "הפרש",
+    enterNum: "רשמו מספר.", exact: "נספר בדיוק ✓",
+    more: "המצלמה ספרה {n} יותר מדי.", less: "המצלמה ספרה {n} פחות מדי.",
+    inapp: "<b>פתחו את הקישור ב-Safari או ב-Chrome.</b> בתוך TikTok / Instagram אי אפשר להתחבר עם Google. לחצו על ⋯ למעלה ← „פתיחה בדפדפן“.",
+    loginWhy: "התחברו כדי שכל שכיבת סמיכה תיספר לעיר שלכם.",
+    loginG: "התחברות עם Google",
+    logout: "התנתקות",
+    board: "טבלת הערים",
+    pickCity: "בחרו את העיר שלכם",
+    searchCity: "חיפוש עיר…",
+    nickTitle: "כינוי",
+    nickPh: "השם שיופיע בטבלה",
+    cityForever: "שימו לב: אחרי ההרשמה אי אפשר להחליף עיר.",
+    join: "הצטרפות",
+    needCity: "בחרו עיר.",
+    needNick: "הכינוי צריך להיות באורך 2–20 תווים.",
+    boardTitle: "טבלת הערים",
+    israelTotal: "סה״כ שכיבות סמיכה בישראל",
+    yourCity: "העיר שלכם",
+    pushups: "שכיבות",
+    addedTo: "+{n} ל{city} 💪",
+    loginToCount: "התחברו כדי שהשכיבות ייספרו לעיר שלכם.",
+    saveFail: "השמירה נכשלה. בדקו את החיבור לאינטרנט.",
+    authFail: "ההתחברות נכשלה: ",
+    meTotal: "{city} · סה״כ {n}"
+  },
+  en: {
+    title: "Yalla Shkivot – Test", tag: "Push-up counter test · version {v}",
+    howTitle: "How to place your phone",
+    how1: "Lay the phone on the floor <b>sideways (landscape)</b>, propped against something.",
+    how2: "Get into position <b>side-on</b> to the phone, about 1.5–2 meters away.",
+    how3: "Your <b>whole body</b> must be in the frame – from head to feet.",
+    how4: "Make sure the room is well lit.",
+    durTitle: "Duration", d30: "30 sec", d60: "60 sec", dInf: "No limit",
+    camBtn: "Turn on camera", loading: "Loading model…", ready: "Ready ✓", loadFail: "Couldn't load the model: ",
+    noCam: "This browser doesn't support the camera. Open the link in Safari or Chrome.",
+    camDenied: "Couldn't access the camera. Allow camera access in your browser settings. If you opened the link from TikTok or Instagram, open it in Safari or Chrome.",
+    histTitle: "My tests", histEmpty: "No tests yet.",
+    searching: "Looking for you…", start: "Start", stop: "Stop", flip: "Switch camera", info: "Tech info", back: "Back",
+    stillLoading: "The model is still loading…", go: "GO!",
+    noBody: "Can't see you – get into the frame",
+    lowVis: "Arms and shoulders aren't clearly visible – move further from the phone",
+    notPose: "Get into push-up position (side-on to the camera)",
+    bodyBad: "Keep your body straight – don't drop or raise your hips",
+    readyStart: "Ready ✓ – tap “Start”", goDown: "Down ↓", goUp: "Now up ↑",
+    notDeep: "Not low enough – didn't count",
+    resTitle: "Result", counted: "The camera counted", unit: "push-ups",
+    realQ: "How many did you actually do?", realHint: "Enter the number so we can compare – that's how we'll find where the camera is off.",
+    save: "Save", again: "Again", home: "Home",
+    thTime: "Time", thReal: "Actual", thCam: "Camera", thDiff: "Diff",
+    enterNum: "Enter a number.", exact: "Counted exactly ✓",
+    more: "The camera counted {n} too many.", less: "The camera counted {n} too few.",
+    inapp: "<b>Open this link in Safari or Chrome.</b> Google sign-in doesn't work inside TikTok / Instagram. Tap ⋯ at the top → “Open in browser”.",
+    loginWhy: "Sign in so every push-up counts for your city.",
+    loginG: "Sign in with Google",
+    logout: "Sign out",
+    board: "City ranking",
+    pickCity: "Choose your city",
+    searchCity: "Search city…",
+    nickTitle: "Nickname",
+    nickPh: "Name shown in the ranking",
+    cityForever: "Note: once you join, you can't change your city.",
+    join: "Join",
+    needCity: "Choose a city.",
+    needNick: "Nickname must be 2–20 characters.",
+    boardTitle: "City ranking",
+    israelTotal: "Total push-ups in Israel",
+    yourCity: "Your city",
+    pushups: "push-ups",
+    addedTo: "+{n} for {city} 💪",
+    loginToCount: "Sign in so your push-ups count for your city.",
+    saveFail: "Couldn't save. Check your internet connection.",
+    authFail: "Sign-in failed: ",
+    meTotal: "{city} · total {n}"
+  },
+  ka: {
+    title: "აჯიმანიის ტესტი", tag: "აჯიმანიის ტესტი · ვერსია {v}",
+    howTitle: "როგორ დადო ტელეფონი",
+    how1: "დადე იატაკზე <b>გვერდულად (ჰორიზონტალურად)</b>, რამეზე მიყრდნობილი.",
+    how2: "დადექი <b>გვერდით</b> ტელეფონთან, დაახლოებით 1.5–2 მეტრზე.",
+    how3: "კადრში უნდა ჩანდეს <b>მთელი სხეული</b> — თავიდან ფეხებამდე.",
+    how4: "ოთახი იყოს კარგად განათებული.",
+    durTitle: "ხანგრძლივობა", d30: "30 წამი", d60: "60 წამი", dInf: "ულიმიტო",
+    camBtn: "კამერის ჩართვა", loading: "მოდელი იტვირთება…", ready: "მზადაა ✓", loadFail: "მოდელი ვერ ჩაიტვირთა: ",
+    noCam: "ეს ბრაუზერი კამერას არ უჭერს მხარს. გახსენი Safari-ში ან Chrome-ში.",
+    camDenied: "კამერაზე წვდომა არ მოხერხდა. დაუშვი კამერა ბრაუზერის პარამეტრებში. თუ TikTok-ში ან Instagram-ში გახსენი, გახსენი Safari-ში ან Chrome-ში.",
+    histTitle: "ჩემი ტესტები", histEmpty: "ჯერ ტესტი არ გაგიკეთებია.",
+    searching: "ვეძებ სხეულს…", start: "დაწყება", stop: "გაჩერება", flip: "კამერის შეცვლა", info: "ტექ. ინფო", back: "უკან",
+    stillLoading: "მოდელი ჯერ იტვირთება…", go: "სტარტ!",
+    noBody: "სხეული არ ჩანს — დადექი კადრში",
+    lowVis: "ხელები და მხრები კარგად არ ჩანს — მოშორდი ტელეფონს",
+    notPose: "დადექი აჯიმანიის პოზაში (გვერდით კამერასთან)",
+    bodyBad: "სხეული სწორად დაიჭირე — თეძო არ ჩაწიო და არ აწიო",
+    readyStart: "მზადაა ✓ — დააჭირე „დაწყებას“", goDown: "ჩადი ძირს ↓", goUp: "ახლა ზემოთ ↑",
+    notDeep: "ბოლომდე არ ჩასულხარ — არ ჩაითვალა",
+    resTitle: "შედეგი", counted: "კამერამ დაითვალა", unit: "აჯიმანია",
+    realQ: "შენ რამდენი გააკეთე სინამდვილეში?", realHint: "ჩაწერე, რომ შევადაროთ — ასე გავიგებთ, სად ცდება.",
+    save: "შენახვა", again: "თავიდან", home: "მთავარი",
+    thTime: "დრო", thReal: "სინამდვ.", thCam: "კამერამ", thDiff: "სხვაობა",
+    enterNum: "ჩაწერე რიცხვი.", exact: "ზუსტად დაითვალა ✓",
+    more: "კამერამ {n}-ით მეტი დაითვალა.", less: "კამერამ {n}-ით ნაკლები დაითვალა.",
+    inapp: "<b>გახსენი ეს ლინკი Safari-ში ან Chrome-ში.</b> TikTok-ში / Instagram-ში Google-ით შესვლა არ მუშაობს. დააჭირე ⋯ ზემოთ → „Open in browser“.",
+    loginWhy: "შედი, რომ ყოველი აჯიმანია შენს ქალაქს ჩაეთვალოს.",
+    loginG: "შესვლა Google-ით",
+    logout: "გამოსვლა",
+    board: "ქალაქების რეიტინგი",
+    pickCity: "აირჩიე შენი ქალაქი",
+    searchCity: "ქალაქის ძებნა…",
+    nickTitle: "მეტსახელი",
+    nickPh: "სახელი, რომელიც ცხრილში გამოჩნდება",
+    cityForever: "ყურადღება: რეგისტრაციის მერე ქალაქს ვეღარ შეცვლი.",
+    join: "დარეგისტრირება",
+    needCity: "აირჩიე ქალაქი.",
+    needNick: "მეტსახელი უნდა იყოს 2–20 სიმბოლო.",
+    boardTitle: "ქალაქების რეიტინგი",
+    israelTotal: "სულ აჯიმანია ისრაელში",
+    yourCity: "შენი ქალაქი",
+    pushups: "აჯიმანია",
+    addedTo: "+{n} → {city} 💪",
+    loginToCount: "შედი, რომ აჯიმანიები შენს ქალაქს ჩაეთვალოს.",
+    saveFail: "ვერ შეინახა. შეამოწმე ინტერნეტი.",
+    authFail: "შესვლა ვერ მოხერხდა: ",
+    meTotal: "{city} · სულ {n}"
+  }
+};
+const CITIES = [["acre", "עכו", "Acre"], ["afula", "עפולה", "Afula"], ["arad", "ערד", "Arad"], ["arraba", "עראבה", "Arraba"], ["ashdod", "אשדוד", "Ashdod"], ["ashkelon", "אשקלון", "Ashkelon"], ["baqa", "באקה אל-גרביה", "Baqa al-Gharbiyye"], ["batyam", "בת ים", "Bat Yam"], ["beeryaakov", "באר יעקב", "Be'er Ya'akov"], ["beersheba", "באר שבע", "Beersheba"], ["beitshean", "בית שאן", "Beit She'an"], ["beitshemesh", "בית שמש", "Beit Shemesh"], ["bneibrak", "בני ברק", "Bnei Brak"], ["dimona", "דימונה", "Dimona"], ["eilat", "אילת", "Eilat"], ["elad", "אלעד", "El'ad"], ["ganeitikva", "גני תקווה", "Ganei Tikva"], ["givatshmuel", "גבעת שמואל", "Giv'at Shmuel"], ["givatayim", "גבעתיים", "Givatayim"], ["hadera", "חדרה", "Hadera"], ["haifa", "חיפה", "Haifa"], ["harish", "חריש", "Harish"], ["herzliya", "הרצליה", "Herzliya"], ["hodhasharon", "הוד השרון", "Hod HaSharon"], ["holon", "חולון", "Holon"], ["jerusalem", "ירושלים", "Jerusalem"], ["kafrqara", "כפר קרע", "Kafr Qara"], ["kafrqasim", "כפר קאסם", "Kafr Qasim"], ["karmiel", "כרמיאל", "Karmiel"], ["kfarsaba", "כפר סבא", "Kfar Saba"], ["kfaryona", "כפר יונה", "Kfar Yona"], ["kiryatata", "קריית אתא", "Kiryat Ata"], ["kiryatbialik", "קריית ביאליק", "Kiryat Bialik"], ["kiryatgat", "קריית גת", "Kiryat Gat"], ["kiryatmalakhi", "קריית מלאכי", "Kiryat Malakhi"], ["kiryatmotzkin", "קריית מוצקין", "Kiryat Motzkin"], ["kiryatono", "קריית אונו", "Kiryat Ono"], ["kiryatshmona", "קריית שמונה", "Kiryat Shmona"], ["kiryatyam", "קריית ים", "Kiryat Yam"], ["lod", "לוד", "Lod"], ["maalot", "מעלות-תרשיחא", "Ma'alot-Tarshiha"], ["maghar", "מגאר", "Maghar"], ["migdalhaemek", "מגדל העמק", "Migdal HaEmek"], ["modiin", "מודיעין-מכבים-רעות", "Modi'in-Maccabim-Re'ut"], ["nahariya", "נהריה", "Nahariya"], ["nazareth", "נצרת", "Nazareth"], ["nesher", "נשר", "Nesher"], ["nessziona", "נס ציונה", "Ness Ziona"], ["netanya", "נתניה", "Netanya"], ["netivot", "נתיבות", "Netivot"], ["nofhagalil", "נוף הגליל", "Nof HaGalil"], ["ofakim", "אופקים", "Ofakim"], ["orakiva", "אור עקיבא", "Or Akiva"], ["oryehuda", "אור יהודה", "Or Yehuda"], ["petahtikva", "פתח תקווה", "Petah Tikva"], ["qalansawe", "קלנסווה", "Qalansawe"], ["raanana", "רעננה", "Ra'anana"], ["rahat", "רהט", "Rahat"], ["ramatgan", "רמת גן", "Ramat Gan"], ["ramathasharon", "רמת השרון", "Ramat HaSharon"], ["ramla", "רמלה", "Ramla"], ["rehovot", "רחובות", "Rehovot"], ["rishon", "ראשון לציון", "Rishon LeZion"], ["roshhaayin", "ראש העין", "Rosh HaAyin"], ["safed", "צפת", "Safed"], ["sakhnin", "סח'נין", "Sakhnin"], ["sderot", "שדרות", "Sderot"], ["shefaamr", "שפרעם", "Shefa-Amr"], ["tamra", "טמרה", "Tamra"], ["tayibe", "טייבה", "Tayibe"], ["telaviv", "תל אביב-יפו", "Tel Aviv-Yafo"], ["tiberias", "טבריה", "Tiberias"], ["tira", "טירה", "Tira"], ["tiratcarmel", "טירת כרמל", "Tirat Carmel"], ["ummalfahm", "אום אל-פחם", "Umm al-Fahm"], ["yavne", "יבנה", "Yavne"], ["yehud", "יהוד-מונוסון", "Yehud-Monosson"], ["yokneam", "יקנעם עילית", "Yokneam Illit"]];
+function cityName(id) { const c = CITIES.find((x) => x[0] === id); return c ? (lang === "he" ? c[1] : c[2]) : id; }
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Snapchat|Line\//i.test(navigator.userAgent || "");
+let lang = "he";
+try {
+  const saved = localStorage.getItem("lang");
+  const nav = (navigator.language || "").toLowerCase();
+  lang = TR[saved] ? saved : nav.startsWith("he") || nav.startsWith("iw") ? "he" : nav.startsWith("ka") ? "ka" : nav.startsWith("en") ? "en" : "he";
+} catch {}
+let modelReady = false;
+function t(key, vars) {
+  let str = (TR[lang] && TR[lang][key]) ?? TR.en[key] ?? key;
+  if (vars) for (const k in vars) str = str.replace("{" + k + "}", vars[k]);
+  return str;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n, { v: APP_VERSION_UI }); });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll(".flag").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+  const ld = document.getElementById("load");
+  if (!ld.dataset.err) ld.textContent = modelReady ? t("ready") : t("loading");
+  if (window.onLangChange) window.onLangChange();
+}
+document.querySelectorAll(".flag").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("lang", lang); } catch {}
+  applyLang();
+}));
+
+applyLang();
+</script>
+<script type="module">
+// ===== Firebase: შესვლა, ქალაქები, რეიტინგი =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBKjL1CSwYDxRjE3SxNUGe0xrr1E6RvjhU",
+  authDomain: "yallashkivot.firebaseapp.com",
+  projectId: "yallashkivot",
+  storageBucket: "yallashkivot.firebasestorage.app",
+  messagingSenderId: "750605649005",
+  appId: "1:750605649005:web:f2dca53140a3dff7b0ab64"
+};
+const $ = (id) => document.getElementById(id);
+const show = (id, on = true) => $(id).classList.toggle("hidden", !on);
+const SCREENS = ["intro", "stage", "result", "onboard", "board"];
+function go(id) { SCREENS.forEach((x) => show(x, x === id)); window.scrollTo(0, 0); }
+window.YS = { ready: false, profile: null, addReps: async () => ({ ok: false, reason: "off" }) };
+
+if (IN_APP) show("inapp");
+
+if (FIREBASE_CONFIG) {
+  const V = "10.12.2";
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)
+  ]);
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+  const statsRef = F.doc(db, "stats", "cities");
+  let user = null, profile = null, totals = {}, picked = null;
+
+  show("acct");
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString(lang === "he" ? "he-IL" : "en-US");
+
+  function renderAcct() {
+    show("acctOut", !user);
+    show("acctIn", !!(user && profile));
+    if (user && profile) {
+      $("meNick").textContent = profile.nick;
+      $("meMeta").textContent = t("meTotal", { city: cityName(profile.city), n: fmt(profile.total) });
+    }
+  }
+
+  // --- შესვლა ---
+  $("gBtn").addEventListener("click", async () => {
+    show("authErr", false);
+    const prov = new A.GoogleAuthProvider();
+    try { await A.signInWithPopup(auth, prov); }
+    catch (e) {
+      if (e?.code === "auth/popup-blocked" || e?.code === "auth/operation-not-supported-in-this-environment") {
+        try { await A.signInWithRedirect(auth, prov); return; } catch (e2) { e = e2; }
+      }
+      if (e?.code === "auth/popup-closed-by-user" || e?.code === "auth/cancelled-popup-request") return;
+      $("authErr").textContent = t("authFail") + (e?.code || e?.message || e); show("authErr");
+    }
+  });
+  $("logoutBtn").addEventListener("click", () => A.signOut(auth));
+  try { await A.getRedirectResult(auth); } catch (e) { console.warn(e); }
+
+  A.onAuthStateChanged(auth, async (u) => {
+    user = u; profile = null;
+    if (u) {
+      try {
+        const snap = await F.getDoc(F.doc(db, "users", u.uid));
+        if (snap.exists()) profile = snap.data();
+      } catch (e) { console.warn(e); }
+      if (!profile) { openOnboard(); }
+    }
+    window.YS.profile = profile;
+    renderAcct();
+  });
+
+  // --- ქალაქის არჩევა ---
+  function renderCities() {
+    const q = $("cityQ").value.trim().toLowerCase();
+    const list = CITIES.filter((c) => !q || c[1].includes(q) || c[2].toLowerCase().includes(q))
+      .sort((a, b) => (lang === "he" ? a[1].localeCompare(b[1], "he") : a[2].localeCompare(b[2])));
+    $("clist").innerHTML = list.map((c) =>
+      `<button type="button" class="citem${picked === c[0] ? " on" : ""}" data-id="${c[0]}" role="option" aria-selected="${picked === c[0]}">${esc(lang === "he" ? c[1] : c[2])}<span>${esc(lang === "he" ? c[2] : c[1])}</span></button>`).join("");
+  }
+  $("clist").addEventListener("click", (e) => {
+    const b = e.target.closest(".citem"); if (!b) return;
+    picked = b.dataset.id; renderCities(); show("joinErr", false);
+  });
+  $("cityQ").addEventListener("input", renderCities);
+  function openOnboard() { picked = null; $("cityQ").value = ""; $("nickIn").value = (user?.displayName || "").split(" ")[0].slice(0, 20); renderCities(); go("onboard"); }
+
+  $("joinBtn").addEventListener("click", async () => {
+    const nick = $("nickIn").value.trim();
+    const err = (k) => { $("joinErr").textContent = t(k); show("joinErr"); };
+    if (!picked) return err("needCity");
+    if (nick.length < 2 || nick.length > 20) return err("needNick");
+    $("joinBtn").disabled = true;
+    try {
+      const st = await F.getDoc(statsRef);
+      if (!st.exists()) { try { await F.setDoc(statsRef, { totals: {} }); } catch (e) { console.warn(e); } }
+      const data = { nick, city: picked, total: 0, createdAt: F.serverTimestamp() };
+      await F.setDoc(F.doc(db, "users", user.uid), data);
+      profile = { nick, city: picked, total: 0 }; window.YS.profile = profile;
+      renderAcct(); go("intro");
+    } catch (e) {
+      $("joinErr").textContent = t("saveFail") + " (" + (e?.code || e?.message || e) + ")"; show("joinErr");
+    } finally { $("joinBtn").disabled = false; }
+  });
+
+  // --- აჯიმანიების ჩაწერა ---
+  window.YS.addReps = async (n) => {
+    if (!user || !profile) return { ok: false, reason: "login" };
+    if (!n) return { ok: true, n: 0 };
+    try {
+      let left = n;
+      while (left > 0) {
+        const part = Math.min(500, left);
+        const b = F.writeBatch(db);
+        b.update(F.doc(db, "users", user.uid), { total: F.increment(part) });
+        b.update(statsRef, { [`totals.${profile.city}`]: F.increment(part) });
+        await b.commit();
+        profile.total += part; left -= part;
+      }
+      renderAcct();
+      return { ok: true, n, city: profile.city };
+    } catch (e) { console.warn(e); return { ok: false, reason: "save", err: e?.code || String(e) }; }
+  };
+
+  // --- რეიტინგი ---
+  function renderBoard() {
+    const rows = CITIES.map((c) => [c[0], totals[c[0]] || 0]).filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1]);
+    const sum = rows.reduce((a, r) => a + r[1], 0);
+    $("isrTotal").textContent = fmt(sum);
+    const max = rows[0]?.[1] || 1;
+    const row = (r, i, me) => `<div class="brow${me ? " me" : ""}"><div class="rk">${i + 1}</div><div class="nm">${esc(cityName(r[0]))}</div><div class="sc">${fmt(r[1])}</div><div class="bar"><i style="width:${Math.max(2, (r[1] / max) * 100).toFixed(1)}%"></i></div></div>`;
+    $("brows").innerHTML = rows.slice(0, 10).map((r, i) => row(r, i, profile && r[0] === profile.city)).join("") || `<p>—</p>`;
+    let mine = "";
+    if (profile) {
+      const idx = rows.findIndex((r) => r[0] === profile.city);
+      if (idx >= 10) mine = `<p>${esc(t("yourCity"))}</p>` + row(rows[idx], idx, true);
+      else if (idx < 0) mine = `<p>${esc(t("yourCity"))}</p>` + row([profile.city, 0], rows.length, true);
+    }
+    $("myRow").innerHTML = mine;
+  }
+  let unsub = null;
+  $("boardBtn").addEventListener("click", () => {
+    go("board"); renderBoard();
+    if (!unsub) unsub = F.onSnapshot(statsRef, (snap) => { totals = snap.exists() ? (snap.data().totals || {}) : {}; renderBoard(); }, (e) => console.warn(e));
+  });
+  $("boardBack").addEventListener("click", () => go("intro"));
+
+  const prevLang = window.onLangChange;
+  window.onLangChange = () => { prevLang && prevLang(); renderAcct(); if (!$("onboard").classList.contains("hidden")) renderCities(); renderBoard(); };
+  window.YS.ready = true;
+}
+</script>
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
 const $ = (id) => document.getElementById(id);
 
 // ---- ავტომატური განახლება: თუ GitHub-ზე ახალი ვერსიაა, გვერდი თვითონ გადაიტვირთება ----
-const APP_VERSION = 7;
+const APP_VERSION = 10;
 (async () => {
   try {
     const r = await fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" });
@@ -142,6 +618,7 @@ const APP_VERSION = 7;
   } catch {}
 })();
 const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
+
 
 // ---- სიმკაცრის დონეები ----
 const LEVELS = { soft: { downAngle: 120, dropRatio: 0.9 }, mid: { downAngle: 105, dropRatio: 0.82 }, hard: { downAngle: 95, dropRatio: 0.75 } };
@@ -160,7 +637,7 @@ Object.assign(CFG, LEVELS[level]);
 let landmarker = null, stream = null, facing = "user", running = false, counting = false;
 let duration = 0, endAt = 0, lastVideoTime = -1, wakeLock = null, audioCtx = null;
 let lastMin = 0, missShallow = 0, missFast = 0, minElbow = 180, count = 0, phase = "none", repOk = true, lastRepAt = 0, topGap = 0, minGap = 1e9, smElbow = null;
-let showDebug = true;
+let showDebug = false;
 let modelState = "იტვირთება", delegateUsed = "-", lastErr = "", frames = 0, fpsT = performance.now(), fps = 0, poseFound = false;
 let fsRef = null;
 const MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
@@ -180,10 +657,10 @@ async function switchToCPU() {
     try { landmarker = await PoseLandmarker.createFromOptions(fsRef, mkOpts("GPU")); delegateUsed = "GPU"; }
     catch (e) { lastErr = "GPU: " + (e?.message || e); landmarker = await PoseLandmarker.createFromOptions(fsRef, mkOpts("CPU")); delegateUsed = "CPU"; }
     modelState = "მზადაა";
-    $("load").textContent = "მზადაა ✓";
+    $("load").textContent = t("ready"); modelReady = true;
   } catch (e) {
     modelState = "შეცდომა"; lastErr = String(e?.message || e);
-    $("load").textContent = "მოდელი ვერ ჩაიტვირთა: " + lastErr;
+    $("load").dataset.err = "1"; $("load").textContent = t("loadFail") + lastErr;
     console.error(e);
   }
 })();
@@ -208,13 +685,13 @@ async function startCamera() {
 
 $("camBtn").addEventListener("click", async () => {
   unlockAudio();
-  if (!navigator.mediaDevices?.getUserMedia) { $("load").textContent = "ეს ბრაუზერი კამერას არ უჭერს მხარს. გახსენი Safari-ში ან Chrome-ში."; return; }
+  if (!navigator.mediaDevices?.getUserMedia) { $("load").dataset.err = "1"; $("load").textContent = t("noCam"); return; }
   try {
     await startCamera();
     $("intro").classList.add("hidden"); $("stage").classList.remove("hidden");
     resetCount(); running = true; keepAwake(); requestAnimationFrame(loop);
   } catch (e) {
-    $("load").textContent = "კამერაზე წვდომა არ მოხერხდა. დაუშვი კამერა ბრაუზერის პარამეტრებში. თუ TikTok-ში ან Instagram-ში გახსენი, გახსენი Safari-ში ან Chrome-ში.";
+    $("load").dataset.err = "1"; $("load").textContent = t("camDenied");
     console.error(e);
   }
 });
@@ -224,12 +701,12 @@ $("backBtn").addEventListener("click", () => { stopAll(); $("stage").classList.a
 
 // ---- ათვლა 5-4-3-2-1 სტარტ ----
 $("startBtn").addEventListener("click", async () => {
-  if (!landmarker) { setStatus("მოდელი ჯერ იტვირთება… (" + modelState + ")", "warn"); return; }
+  if (!landmarker) { setStatus(t("stillLoading"), "warn"); return; }
   unlockAudio(); resetCount();
   $("startBtn").classList.add("hidden"); $("backBtn").classList.add("hidden"); $("flipBtn").classList.add("hidden");
   const cd = $("countdown"); cd.classList.remove("hidden", "go");
   for (let i = 5; i >= 1; i--) { cd.textContent = i; replay(cd); beep(660, 0.15); await wait(1000); }
-  cd.textContent = "სტარტ!"; cd.classList.add("go"); replay(cd); beep(990, 0.35);
+  cd.textContent = t("go"); cd.classList.add("go"); replay(cd); beep(990, 0.35);
   counting = true; $("stopBtn").classList.remove("hidden");
   if (duration) { endAt = performance.now() + duration * 1000; $("timer").classList.remove("hidden"); }
   await wait(800); cd.classList.add("hidden");
@@ -249,6 +726,14 @@ function finish() {
   $("stage").classList.add("hidden"); $("result").classList.remove("hidden");
   $("resCount").textContent = count; $("realIn").value = ""; $("cmp").textContent = "";
   beep(520, 0.4);
+  const addMsg = $("addMsg"); addMsg.textContent = "";
+  if (count > 0 && window.YS) {
+    window.YS.addReps(count).then((r) => {
+      if (r.ok && r.city) addMsg.textContent = t("addedTo", { n: r.n, city: cityName(r.city) });
+      else if (r.reason === "login") addMsg.textContent = t("loginToCount");
+      else if (r.reason === "save") addMsg.textContent = t("saveFail");
+    });
+  }
 }
 function stopAll() {
   running = false; counting = false;
@@ -279,7 +764,7 @@ function loop() {
   const now = performance.now();
   if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
   if (showDebug) {
-    $("debug").textContent = `ვერსია 7\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
+    $("debug").textContent = `ვერსია 8\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
   }
   if (counting && duration) {
     const left = Math.max(0, endAt - performance.now());
@@ -297,12 +782,12 @@ function angle(a, b, c) {
 }
 
 function analyze(lm) {
-  if (!lm) { setStatus("სხეული არ ჩანს — დადექი კადრში", "bad"); dbg("—"); return; }
+  if (!lm) { setStatus(t("noBody"), "bad"); dbg("—"); return; }
   const L = [11, 13, 15, 23, 25, 27], R = [12, 14, 16, 24, 26, 28];
   const vis = (ids) => ids.reduce((s, i) => s + (lm[i].visibility ?? 1), 0);
   const ids = vis(L) >= vis(R) ? L : R;
   const [sh, el, wr, hp, kn, an] = ids.map((i) => px(lm[i]));
-  if ([sh, el, wr, hp].some((p) => p.v < CFG.minVis)) { setStatus("ხელები და მხრები კარგად არ ჩანს — მოშორდი ტელეფონს", "warn"); dbg("visibility low"); return; }
+  if ([sh, el, wr, hp].some((p) => p.v < CFG.minVis)) { setStatus(t("lowVis"), "warn"); dbg("visibility low"); return; }
   const foot = an.v >= CFG.minVis ? an : kn;
   const elbowRaw = angle(sh, el, wr);
   smElbow = smElbow == null ? elbowRaw : smElbow * 0.3 + elbowRaw * 0.7;
@@ -313,17 +798,17 @@ function analyze(lm) {
 
   dbg(`დონე: ${level}  ბოლო ჩასვლა: ${lastMin}°\nგამოტოვა: ღრმა ${missShallow} / სწრაფი ${missFast}\nიდაყვი: ${smElbow.toFixed(0)}°\nსხეული: ${body.toFixed(0)}°\nჰორიზ.: ${horizontal ? "კი" : "არა"}\nფაზა: ${phase}`);
 
-  if (!horizontal && phase !== "down") { setStatus("დადექი აჯიმანიის პოზაში (გვერდით კამერასთან)", "warn"); phase = "none"; return; }
-  if (!bodyOk && phase !== "down") { setStatus("სხეული სწორად დაიჭირე — თეძო არ ჩაწიო და არ აწიო", "warn"); return; }
+  if (!horizontal && phase !== "down") { setStatus(t("notPose"), "warn"); phase = "none"; return; }
+  if (!bodyOk && phase !== "down") { setStatus(t("bodyBad"), "warn"); return; }
 
   if (phase === "none" || phase === "up") {
     if (smElbow >= 130) { topGap = Math.max(topGap * 0.98, gap); phase = "up"; }
     if (phase === "up" && smElbow <= 125) { phase = "down"; repOk = true; minGap = gap; minElbow = smElbow; }
-    setStatus(counting ? "ჩადი ძირს ↓" : "მზადაა ✓ — დააჭირე „დაწყებას“", "ok");
+    setStatus(counting ? t("goDown") : t("readyStart"), "ok");
   } else if (phase === "down") {
     minGap = Math.min(minGap, gap);
     minElbow = Math.min(minElbow, smElbow);
-    setStatus("ახლა ზემოთ ↑", "ok");
+    setStatus(t("goUp"), "ok");
     if (smElbow >= CFG.upAngle || (smElbow >= 130 && smElbow - minElbow >= 40)) {
       lastMin = Math.round(minElbow);
       const deepAngle = minElbow <= CFG.downAngle;
@@ -333,7 +818,7 @@ function analyze(lm) {
         count++; lastRepAt = now; $("count").textContent = count; replay($("count")); beep(880, 0.08);
         try { navigator.vibrate?.(40); } catch {}
       } else if (counting && !deep) {
-        missShallow++; setStatus("ბოლომდე არ ჩასულხარ — არ ჩაითვალა", "bad", true);
+        missShallow++; setStatus(t("notDeep"), "bad", true);
       } else if (counting) { missFast++; }
       phase = "up"; topGap = Math.max(topGap, gap);
     }
@@ -385,22 +870,23 @@ const KEY = "pushupTestHistory";
 function loadHist() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
 function renderHist() {
   const h = loadHist();
-  if (!h.length) { $("hist").innerHTML = "<p>ჯერ ტესტი არ გაგიკეთებია.</p>"; return; }
+  if (!h.length) { $("hist").innerHTML = "<p>" + t("histEmpty") + "</p>"; return; }
   const rows = h.slice(-15).reverse().map((r) => {
     const d = new Date(r.t);
     const diff = r.counted - r.real;
     return `<tr><td>${d.getDate()}.${d.getMonth() + 1} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</td><td class="n">${r.real}</td><td class="n">${r.counted}</td><td class="n">${diff > 0 ? "+" : ""}${diff}</td></tr>`;
   }).join("");
-  $("hist").innerHTML = `<table><thead><tr><th>დრო</th><th class="n">სინამდვ.</th><th class="n">კამერამ</th><th class="n">სხვაობა</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $("hist").innerHTML = `<table><thead><tr><th>${t("thTime")}</th><th class="n">${t("thReal")}</th><th class="n">${t("thCam")}</th><th class="n">${t("thDiff")}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 $("saveBtn").addEventListener("click", () => {
   const real = parseInt($("realIn").value, 10);
-  if (isNaN(real) || real < 0) { $("cmp").textContent = "ჩაწერე რიცხვი."; return; }
+  if (isNaN(real) || real < 0) { $("cmp").textContent = t("enterNum"); return; }
   const h = loadHist(); h.push({ t: Date.now(), real, counted: count });
   try { localStorage.setItem(KEY, JSON.stringify(h)); } catch {}
   const diff = count - real;
-  $("cmp").textContent = diff === 0 ? "ზუსტად დაითვალა ✓" : diff > 0 ? `კამერამ ${diff}-ით მეტი დაითვალა.` : `კამერამ ${-diff}-ით ნაკლები დაითვალა.`;
+  $("cmp").textContent = diff === 0 ? t("exact") : diff > 0 ? t("more", { n: diff }) : t("less", { n: -diff });
 });
+{ const prevLC = window.onLangChange; window.onLangChange = () => { prevLC && prevLC(); lastStatus = ""; holdUntil = 0; renderHist(); }; }
 renderHist();
 </script>
 </body>
