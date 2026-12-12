@@ -303,7 +303,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-of
 </section>
 
 <script>
-const APP_VERSION_UI = 12;
+const APP_VERSION_UI = 13;
 // ---- ენები / שפות / Languages ----
 const TR = {
   he: {
@@ -504,7 +504,16 @@ const TR = {
 };
 const CITIES = [["acre", "עכו", "Acre"], ["afula", "עפולה", "Afula"], ["arad", "ערד", "Arad"], ["arraba", "עראבה", "Arraba"], ["ashdod", "אשדוד", "Ashdod"], ["ashkelon", "אשקלון", "Ashkelon"], ["baqa", "באקה אל-גרביה", "Baqa al-Gharbiyye"], ["batyam", "בת ים", "Bat Yam"], ["beeryaakov", "באר יעקב", "Be'er Ya'akov"], ["beersheba", "באר שבע", "Beersheba"], ["beitshean", "בית שאן", "Beit She'an"], ["beitshemesh", "בית שמש", "Beit Shemesh"], ["bneibrak", "בני ברק", "Bnei Brak"], ["dimona", "דימונה", "Dimona"], ["eilat", "אילת", "Eilat"], ["elad", "אלעד", "El'ad"], ["ganeitikva", "גני תקווה", "Ganei Tikva"], ["givatshmuel", "גבעת שמואל", "Giv'at Shmuel"], ["givatayim", "גבעתיים", "Givatayim"], ["hadera", "חדרה", "Hadera"], ["haifa", "חיפה", "Haifa"], ["harish", "חריש", "Harish"], ["herzliya", "הרצליה", "Herzliya"], ["hodhasharon", "הוד השרון", "Hod HaSharon"], ["holon", "חולון", "Holon"], ["jerusalem", "ירושלים", "Jerusalem"], ["kafrqara", "כפר קרע", "Kafr Qara"], ["kafrqasim", "כפר קאסם", "Kafr Qasim"], ["karmiel", "כרמיאל", "Karmiel"], ["kfarsaba", "כפר סבא", "Kfar Saba"], ["kfaryona", "כפר יונה", "Kfar Yona"], ["kiryatata", "קריית אתא", "Kiryat Ata"], ["kiryatbialik", "קריית ביאליק", "Kiryat Bialik"], ["kiryatgat", "קריית גת", "Kiryat Gat"], ["kiryatmalakhi", "קריית מלאכי", "Kiryat Malakhi"], ["kiryatmotzkin", "קריית מוצקין", "Kiryat Motzkin"], ["kiryatono", "קריית אונו", "Kiryat Ono"], ["kiryatshmona", "קריית שמונה", "Kiryat Shmona"], ["kiryatyam", "קריית ים", "Kiryat Yam"], ["lod", "לוד", "Lod"], ["maalot", "מעלות-תרשיחא", "Ma'alot-Tarshiha"], ["maghar", "מגאר", "Maghar"], ["migdalhaemek", "מגדל העמק", "Migdal HaEmek"], ["modiin", "מודיעין-מכבים-רעות", "Modi'in-Maccabim-Re'ut"], ["nahariya", "נהריה", "Nahariya"], ["nazareth", "נצרת", "Nazareth"], ["nesher", "נשר", "Nesher"], ["nessziona", "נס ציונה", "Ness Ziona"], ["netanya", "נתניה", "Netanya"], ["netivot", "נתיבות", "Netivot"], ["nofhagalil", "נוף הגליל", "Nof HaGalil"], ["ofakim", "אופקים", "Ofakim"], ["orakiva", "אור עקיבא", "Or Akiva"], ["oryehuda", "אור יהודה", "Or Yehuda"], ["petahtikva", "פתח תקווה", "Petah Tikva"], ["qalansawe", "קלנסווה", "Qalansawe"], ["raanana", "רעננה", "Ra'anana"], ["rahat", "רהט", "Rahat"], ["ramatgan", "רמת גן", "Ramat Gan"], ["ramathasharon", "רמת השרון", "Ramat HaSharon"], ["ramla", "רמלה", "Ramla"], ["rehovot", "רחובות", "Rehovot"], ["rishon", "ראשון לציון", "Rishon LeZion"], ["roshhaayin", "ראש העין", "Rosh HaAyin"], ["safed", "צפת", "Safed"], ["sakhnin", "סח'נין", "Sakhnin"], ["sderot", "שדרות", "Sderot"], ["shefaamr", "שפרעם", "Shefa-Amr"], ["tamra", "טמרה", "Tamra"], ["tayibe", "טייבה", "Tayibe"], ["telaviv", "תל אביב-יפו", "Tel Aviv-Yafo"], ["tiberias", "טבריה", "Tiberias"], ["tira", "טירה", "Tira"], ["tiratcarmel", "טירת כרמל", "Tirat Carmel"], ["ummalfahm", "אום אל-פחם", "Umm al-Fahm"], ["yavne", "יבנה", "Yavne"], ["yehud", "יהוד-מונוסון", "Yehud-Monosson"], ["yokneam", "יקנעם עילית", "Yokneam Illit"]];
 function cityName(id) { const c = CITIES.find((x) => x[0] === id); return c ? (lang === "he" ? c[1] : c[2]) : id; }
-const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Snapchat|Line\//i.test(navigator.userAgent || "");
+const IN_APP = (() => {
+  const ua = navigator.userAgent || "";
+  if (/Instagram|FBAN|FBAV|FB_IAB|FB4A|TikTok|musical_ly|trill|aweme|Bytedance|BytedanceWebview|ByteLocale|Snapchat|Line\/|Twitter|Pinterest|LinkedInApp|Telegram/i.test(ua)) return true;
+  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (standalone) return false;
+  const iOS = /iPhone|iPad|iPod/i.test(ua);
+  if (iOS && !/Safari\//.test(ua)) return true; // iOS-ის აპების შიდა ბრაუზერს "Safari/" არ აქვს
+  if (/Android/i.test(ua) && /; wv\)/.test(ua)) return true; // Android WebView
+  return false;
+})();
 let lang = "he";
 try {
   const saved = localStorage.getItem("lang");
@@ -745,7 +754,7 @@ import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@m
 const $ = (id) => document.getElementById(id);
 
 // ---- ავტომატური განახლება: თუ GitHub-ზე ახალი ვერსიაა, გვერდი თვითონ გადაიტვირთება ----
-const APP_VERSION = 12;
+const APP_VERSION = 13;
 (async () => {
   try {
     const r = await fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" });
@@ -903,7 +912,7 @@ function loop() {
   const now = performance.now();
   if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
   if (showDebug) {
-    $("debug").textContent = `ვერსია 8\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
+    $("debug").textContent = `ვერსია ${APP_VERSION}\nUA: ${(navigator.userAgent||"").slice(-60)}\nმოდელი: ${modelState} (${delegateUsed})\nვიდეო: ${video.videoWidth}x${video.videoHeight}\nკადრი/წმ: ${fps}\nსხეული: ${poseFound ? "ჩანს" : "არ ჩანს"}\n${dbgText}` + (lastErr ? `\nშეცდომა: ${lastErr.slice(0, 80)}` : "");
   }
   if (counting && duration) {
     const left = Math.max(0, endAt - performance.now());
