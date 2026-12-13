@@ -122,6 +122,13 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-of
 .hitem b{font-family:Rubik,sans-serif;font-weight:900;font-size:28px;color:#fff}
 .hitem span{font-size:15px;color:var(--warn)}
 .hitem.ok span{color:var(--ok)}
+.mystats{gap:12px}
+.mtot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mtot span,.mrow span{color:var(--mute);font-size:15px}
+.mtot b{font-family:Rubik,sans-serif;font-weight:900;font-size:48px;color:#fff;text-shadow:0 0 18px var(--acc)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mrow>div{background:#0B0F1A;border:1px solid #2A3550;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline}
+.mrow b{font-family:Rubik,sans-serif;font-weight:800;font-size:26px;color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -201,9 +208,10 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-of
 </ol>
 </details>
 <div id="load"></div>
-<div class="card" id="histCard">
-<h2 data-i18n="histTitle"></h2>
-<div id="hist"></div>
+<div class="card mystats hidden" id="myStats">
+<h2 data-i18n="myStats"></h2>
+<div class="mtot"><span data-i18n="stTotal"></span><b id="stTotal">0</b></div>
+<div class="mrow"><div><span data-i18n="stToday"></span><b id="stToday">0</b></div><div><span data-i18n="stBest"></span><b id="stBest">0</b></div></div>
 </div>
 <div class="about">
 <h2 data-i18n="aboutTitle"></h2>
@@ -293,22 +301,13 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-of
 <p data-i18n="unit"></p>
 <div id="addMsg"></div>
 </div>
-<div class="card">
-<h2 data-i18n="realQ"></h2>
-<p data-i18n="realHint"></p>
-<div class="row">
-<input type="number" id="realIn" min="0" inputmode="numeric">
-<button id="saveBtn" class="btn" data-i18n="save"></button>
-</div>
-<p id="cmp"></p>
-</div>
 <button id="againBtn" class="btn" data-i18n="again"></button>
 <button id="homeBtn" class="ghost" data-i18n="home"></button>
 </div>
 </section>
 
 <script>
-const APP_VERSION_UI = 14;
+const APP_VERSION_UI = 15;
 // ---- ენები / שפות / Languages ----
 const TR = {
   he: {
@@ -375,7 +374,11 @@ const TR = {
     s3: "הביאו את העיר שלכם למקום הראשון",
     s3d: "כל שכיבה = נקודה לעיר",
     aboutTitle: "מה זה יאללה שכיבות?",
-    saved: "נשמר"
+    saved: "נשמר",
+    myStats: "התוצאות שלי",
+    stTotal: "סה״כ",
+    stToday: "היום",
+    stBest: "שיא"
   },
   en: {
     title: "Yalla Shkivot – Test", tag: "Push-up counter test · version {v}",
@@ -441,7 +444,11 @@ const TR = {
     s3: "Take your city to #1",
     s3d: "Every push-up = a point for your city",
     aboutTitle: "What is Yalla Shkivot?",
-    saved: "Saved"
+    saved: "Saved",
+    myStats: "My results",
+    stTotal: "Total",
+    stToday: "Today",
+    stBest: "Best"
   },
   ka: {
     title: "აჯიმანიის ტესტი", tag: "აჯიმანიის ტესტი · ვერსია {v}",
@@ -507,7 +514,11 @@ const TR = {
     s3: "აიყვანე შენი ქალაქი პირველზე",
     s3d: "ყოველი აჯიმანია = ქულა შენს ქალაქს",
     aboutTitle: "რა არის იალა შკივოთი?",
-    saved: "შენახულია"
+    saved: "შენახულია",
+    myStats: "ჩემი შედეგები",
+    stTotal: "სულ",
+    stToday: "დღეს",
+    stBest: "რეკორდი"
   }
 };
 const CITIES = [["acre", "עכו", "Acre"], ["afula", "עפולה", "Afula"], ["arad", "ערד", "Arad"], ["arraba", "עראבה", "Arraba"], ["ashdod", "אשדוד", "Ashdod"], ["ashkelon", "אשקלון", "Ashkelon"], ["baqa", "באקה אל-גרביה", "Baqa al-Gharbiyye"], ["batyam", "בת ים", "Bat Yam"], ["beeryaakov", "באר יעקב", "Be'er Ya'akov"], ["beersheba", "באר שבע", "Beersheba"], ["beitshean", "בית שאן", "Beit She'an"], ["beitshemesh", "בית שמש", "Beit Shemesh"], ["bneibrak", "בני ברק", "Bnei Brak"], ["dimona", "דימונה", "Dimona"], ["eilat", "אילת", "Eilat"], ["elad", "אלעד", "El'ad"], ["ganeitikva", "גני תקווה", "Ganei Tikva"], ["givatshmuel", "גבעת שמואל", "Giv'at Shmuel"], ["givatayim", "גבעתיים", "Givatayim"], ["hadera", "חדרה", "Hadera"], ["haifa", "חיפה", "Haifa"], ["harish", "חריש", "Harish"], ["herzliya", "הרצליה", "Herzliya"], ["hodhasharon", "הוד השרון", "Hod HaSharon"], ["holon", "חולון", "Holon"], ["jerusalem", "ירושלים", "Jerusalem"], ["kafrqara", "כפר קרע", "Kafr Qara"], ["kafrqasim", "כפר קאסם", "Kafr Qasim"], ["karmiel", "כרמיאל", "Karmiel"], ["kfarsaba", "כפר סבא", "Kfar Saba"], ["kfaryona", "כפר יונה", "Kfar Yona"], ["kiryatata", "קריית אתא", "Kiryat Ata"], ["kiryatbialik", "קריית ביאליק", "Kiryat Bialik"], ["kiryatgat", "קריית גת", "Kiryat Gat"], ["kiryatmalakhi", "קריית מלאכי", "Kiryat Malakhi"], ["kiryatmotzkin", "קריית מוצקין", "Kiryat Motzkin"], ["kiryatono", "קריית אונו", "Kiryat Ono"], ["kiryatshmona", "קריית שמונה", "Kiryat Shmona"], ["kiryatyam", "קריית ים", "Kiryat Yam"], ["lod", "לוד", "Lod"], ["maalot", "מעלות-תרשיחא", "Ma'alot-Tarshiha"], ["maghar", "מגאר", "Maghar"], ["migdalhaemek", "מגדל העמק", "Migdal HaEmek"], ["modiin", "מודיעין-מכבים-רעות", "Modi'in-Maccabim-Re'ut"], ["nahariya", "נהריה", "Nahariya"], ["nazareth", "נצרת", "Nazareth"], ["nesher", "נשר", "Nesher"], ["nessziona", "נס ציונה", "Ness Ziona"], ["netanya", "נתניה", "Netanya"], ["netivot", "נתיבות", "Netivot"], ["nofhagalil", "נוף הגליל", "Nof HaGalil"], ["ofakim", "אופקים", "Ofakim"], ["orakiva", "אור עקיבא", "Or Akiva"], ["oryehuda", "אור יהודה", "Or Yehuda"], ["petahtikva", "פתח תקווה", "Petah Tikva"], ["qalansawe", "קלנסווה", "Qalansawe"], ["raanana", "רעננה", "Ra'anana"], ["rahat", "רהט", "Rahat"], ["ramatgan", "רמת גן", "Ramat Gan"], ["ramathasharon", "רמת השרון", "Ramat HaSharon"], ["ramla", "רמלה", "Ramla"], ["rehovot", "רחובות", "Rehovot"], ["rishon", "ראשון לציון", "Rishon LeZion"], ["roshhaayin", "ראש העין", "Rosh HaAyin"], ["safed", "צפת", "Safed"], ["sakhnin", "סח'נין", "Sakhnin"], ["sderot", "שדרות", "Sderot"], ["shefaamr", "שפרעם", "Shefa-Amr"], ["tamra", "טמרה", "Tamra"], ["tayibe", "טייבה", "Tayibe"], ["telaviv", "תל אביב-יפו", "Tel Aviv-Yafo"], ["tiberias", "טבריה", "Tiberias"], ["tira", "טירה", "Tira"], ["tiratcarmel", "טירת כרמל", "Tirat Carmel"], ["ummalfahm", "אום אל-פחם", "Umm al-Fahm"], ["yavne", "יבנה", "Yavne"], ["yehud", "יהוד-מונוסון", "Yehud-Monosson"], ["yokneam", "יקנעם עילית", "Yokneam Illit"]];
@@ -636,12 +647,18 @@ if (FIREBASE_CONFIG) {
   show("acct");
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (n) => Number(n || 0).toLocaleString(lang === "he" ? "he-IL" : "en-US");
+  const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
   function renderAcct() {
     show("acctOut", !user);
     show("acctIn", !!(user && profile));
     show("logoutBtn", !!user);
+    show("myStats", !!(user && profile));
     if (user && profile) {
+      const td = todayStr();
+      $("stTotal").textContent = fmt(profile.total);
+      $("stToday").textContent = fmt(profile.todayDate === td ? (profile.today || 0) : 0);
+      $("stBest").textContent = fmt(profile.best || 0);
       $("meNick").textContent = profile.nick;
       $("meMeta").textContent = t("meTotal", { city: cityName(profile.city), n: fmt(profile.total) });
     }
@@ -700,9 +717,9 @@ if (FIREBASE_CONFIG) {
     try {
       const st = await F.getDoc(statsRef);
       if (!st.exists()) { try { await F.setDoc(statsRef, { totals: {} }); } catch (e) { console.warn(e); } }
-      const data = { nick, city: picked, total: 0, createdAt: F.serverTimestamp() };
+      const data = { nick, city: picked, total: 0, best: 0, today: 0, todayDate: todayStr(), createdAt: F.serverTimestamp() };
       await F.setDoc(F.doc(db, "users", user.uid), data);
-      profile = { nick, city: picked, total: 0 }; window.YS.profile = profile;
+      profile = { nick, city: picked, total: 0, best: 0, today: 0, todayDate: todayStr() }; window.YS.profile = profile;
       renderAcct(); go("intro");
     } catch (e) {
       $("joinErr").textContent = t("saveFail") + " (" + (e?.code || e?.message || e) + ")"; show("joinErr");
@@ -717,11 +734,14 @@ if (FIREBASE_CONFIG) {
       let left = n;
       while (left > 0) {
         const part = Math.min(500, left);
+        const td = todayStr();
+        const today = (profile.todayDate === td ? (profile.today || 0) : 0) + part;
+        const best = Math.max(profile.best || 0, part);
         const b = F.writeBatch(db);
-        b.update(F.doc(db, "users", user.uid), { total: F.increment(part) });
+        b.update(F.doc(db, "users", user.uid), { total: F.increment(part), today, todayDate: td, best });
         b.update(statsRef, { [`totals.${profile.city}`]: F.increment(part) });
         await b.commit();
-        profile.total += part; left -= part;
+        profile.total += part; profile.today = today; profile.todayDate = td; profile.best = best; left -= part;
       }
       renderAcct();
       return { ok: true, n, city: profile.city };
@@ -762,7 +782,7 @@ import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@m
 const $ = (id) => document.getElementById(id);
 
 // ---- ავტომატური განახლება: თუ GitHub-ზე ახალი ვერსიაა, გვერდი თვითონ გადაიტვირთება ----
-const APP_VERSION = 14;
+const APP_VERSION = 15;
 (async () => {
   try {
     const r = await fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" });
@@ -853,7 +873,7 @@ $("camBtn").addEventListener("click", async () => {
 });
 $("flipBtn").addEventListener("click", async () => { facing = facing === "user" ? "environment" : "user"; try { await startCamera(); } catch (e) { console.error(e); } });
 $("dbgBtn").addEventListener("click", () => { showDebug = !showDebug; $("debug").classList.toggle("hidden", !showDebug); });
-$("backBtn").addEventListener("click", () => { stopAll(); $("stage").classList.add("hidden"); $("intro").classList.remove("hidden"); renderHist(); });
+$("backBtn").addEventListener("click", () => { stopAll(); $("stage").classList.add("hidden"); $("intro").classList.remove("hidden"); });
 
 // ---- ათვლა 5-4-3-2-1 სტარტ ----
 $("startBtn").addEventListener("click", async () => {
@@ -880,7 +900,7 @@ function resetCount() {
 function finish() {
   counting = false; stopAll();
   $("stage").classList.add("hidden"); $("result").classList.remove("hidden");
-  $("resCount").textContent = count; $("realIn").value = ""; $("cmp").textContent = "";
+  $("resCount").textContent = count; 
   beep(520, 0.4);
   const addMsg = $("addMsg"); addMsg.textContent = "";
   if (count > 0 && window.YS) {
@@ -899,7 +919,7 @@ function stopAll() {
   $("stopBtn").classList.add("hidden"); $("countdown").classList.add("hidden");
 }
 $("againBtn").addEventListener("click", () => { $("result").classList.add("hidden"); $("camBtn").click(); });
-$("homeBtn").addEventListener("click", () => { $("result").classList.add("hidden"); $("intro").classList.remove("hidden"); renderHist(); });
+$("homeBtn").addEventListener("click", () => { $("result").classList.add("hidden"); $("intro").classList.remove("hidden"); });
 
 // ---- მთავარი ციკლი ----
 function loop() {
@@ -1021,35 +1041,7 @@ function beep(freq, dur) {
 }
 async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
 
-// ---- ტესტების ისტორია (მხოლოდ ამ ტელეფონში) ----
-const KEY = "pushupTestHistory";
-function loadHist() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
-function renderHist() {
-  const h = loadHist();
-  if (!h.length) { $("hist").innerHTML = "<p>" + t("histEmpty") + "</p>"; return; }
-  $("hist").innerHTML = '<div class="hrow">' + h.slice(-12).reverse().map((r) => {
-    const ok = r.counted === r.real;
-    return `<div class="hitem${ok ? " ok" : ""}"><b>${r.counted}</b>${ok ? "<span>✓</span>" : `<span>${r.real}</span>`}</div>`;
-  }).join("") + "</div>";
-}
-let saving = false;
-$("saveBtn").addEventListener("click", () => {
-  if (saving) return;
-  const real = parseInt($("realIn").value, 10);
-  if (isNaN(real) || real < 0) { $("cmp").textContent = t("enterNum"); return; }
-  saving = true; $("saveBtn").disabled = true;
-  const h = loadHist(); h.push({ t: Date.now(), real, counted: count });
-  try { localStorage.setItem(KEY, JSON.stringify(h)); } catch {}
-  const diff = count - real;
-  $("cmp").textContent = (diff === 0 ? t("exact") : diff > 0 ? t("more", { n: diff }) : t("less", { n: -diff })) + " · " + t("saved");
-  renderHist();
-  setTimeout(() => {
-    saving = false; $("saveBtn").disabled = false;
-    $("result").classList.add("hidden"); $("intro").classList.remove("hidden"); $("intro").scrollTop = 0;
-  }, 1300);
-});
-{ const prevLC = window.onLangChange; window.onLangChange = () => { prevLC && prevLC(); lastStatus = ""; holdUntil = 0; renderHist(); }; }
-renderHist();
+{ const prevLC = window.onLangChange; window.onLangChange = () => { prevLC && prevLC(); lastStatus = ""; holdUntil = 0; }; }
 </script>
 </body>
 </html>
